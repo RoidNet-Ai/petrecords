@@ -1,0 +1,708 @@
+{
+ "chapters": [
+  {
+   "id": "vaccines",
+   "titleEn": "Vaccines and dates",
+   "titleAr": "التطعيمات والتواريخ",
+   "subtitleEn": "The one question every clinic asks first.",
+   "subtitleAr": "السؤال الأول في كل عيادة.",
+   "items": [
+    {
+     "id": "a1",
+     "titleEn": "Enter the last vaccine with its certificate",
+     "titleAr": "أدخل آخر تطعيم بشهادته",
+     "bodyEn": "The date given, the product name if the certificate shows it, and a photo of the sticker page. The sticker is the part a boarding kennel will ask for.",
+     "bodyAr": "تاريخ الإعطاء واسم المنتج إن ظهر في الشهادة وصورة صفحة الملصقات. الملصق هو ما يطلبه بيت الإيواء.",
+     "tasks": [
+      {
+       "id": "a1t1",
+       "en": "Add the rabies vaccine",
+       "ar": "أضف تطعيم السعار"
+      },
+      {
+       "id": "a1t2",
+       "en": "Add the combination vaccine",
+       "ar": "أضف التطعيم المركب"
+      },
+      {
+       "id": "a1t3",
+       "en": "Photograph the certificate",
+       "ar": "صوّر الشهادة"
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "titleEn": "Set the next due date, not just the date given",
+     "titleAr": "اضبط الاستحقاق القادم لا تاريخ الإعطاء فقط",
+     "bodyEn": "A record of what happened is history; a next due date is a reminder. One year for most boosters, three for rabies in many countries, and your vet's schedule wins.",
+     "bodyAr": "سجل ما حدث تاريخ، وتاريخ الاستحقاق القادم تذكير. سنة لمعظم الجرعات وثلاث للسعار في دول كثيرة، وجدول طبيبك هو المرجع.",
+     "tasks": [
+      {
+       "id": "a2t1",
+       "en": "Ask the vet for the interval",
+       "ar": "اسأل البيطري عن المدة"
+      },
+      {
+       "id": "a2t2",
+       "en": "Set the next due date",
+       "ar": "اضبط تاريخ الاستحقاق"
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "titleEn": "Record the microchip number once",
+     "titleAr": "سجّل رقم الشريحة مرة",
+     "bodyEn": "Fifteen digits that prove the animal is yours and reconnect it if it is lost. Put it in a note entry that never changes.",
+     "bodyAr": "خمسة عشر رقماً تثبت ملكيتك وتعيد ربط الحيوان إن فُقد. ضعها في قيد ملاحظات لا يتغير.",
+     "tasks": [
+      {
+       "id": "a3t1",
+       "en": "Add the chip number",
+       "ar": "أضف رقم الشريحة"
+      },
+      {
+       "id": "a3t2",
+       "en": "Check the registry details are current",
+       "ar": "تحقق من صحة بيانات السجل"
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "titleEn": "Keep the weight history",
+     "titleAr": "احفظ تاريخ الوزن",
+     "bodyEn": "A monthly weight is the cheapest early warning a pet has. Trends show illness before behaviour does.",
+     "bodyAr": "وزن شهري أرخص إنذار مبكر يملكه الحيوان. الاتجاهات تظهر المرض قبل السلوك.",
+     "tasks": [
+      {
+       "id": "a4t1",
+       "en": "Add today's weight",
+       "ar": "أضف وزن اليوم"
+      },
+      {
+       "id": "a4t2",
+       "en": "Weigh again next month",
+       "ar": "زِن مرة أخرى الشهر القادم"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "medicine",
+   "titleEn": "Medicine and doses",
+   "titleAr": "الدواء والجرعات",
+   "subtitleEn": "Two people in one house is two chances to double a dose.",
+   "subtitleAr": "شخصان في بيت واحد يعنيان فرصتين لجرعة مزدوجة.",
+   "items": [
+    {
+     "id": "b1",
+     "titleEn": "Write the dose and the end date",
+     "titleAr": "اكتب الجرعة وتاريخ الانتهاء",
+     "bodyEn": "What it is, how much, how often and until when. An open-ended course is how a pet ends up on antibiotics for a month.",
+     "bodyAr": "ما هو وكم وكم مرة وحتى متى. الدواء المفتوح بلا نهاية هو ما يجعل الحيوان على مضاد حيوي شهراً.",
+     "tasks": [
+      {
+       "id": "b1t1",
+       "en": "Add the medicine with its dose",
+       "ar": "أضف الدواء بجرعته"
+      },
+      {
+       "id": "b1t2",
+       "en": "Set the end date",
+       "ar": "اضبط تاريخ الانتهاء"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "titleEn": "Note what it is for",
+     "titleAr": "دوّن الغرض منه",
+     "bodyEn": "Ear infection, post-surgery, anxiety. The reason matters when a different vet asks what has already been tried.",
+     "bodyAr": "التهاب أذن، بعد جراحة، قلق. السبب مهم حين يسأل طبيب آخر عمّا جُرّب.",
+     "tasks": [
+      {
+       "id": "b2t1",
+       "en": "Write the reason",
+       "ar": "اكتب السبب"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "titleEn": "Record reactions",
+     "titleAr": "سجّل ردود الفعل",
+     "bodyEn": "Vomiting, lethargy, a rash. A reaction written down once protects the animal from the same drug a second time.",
+     "bodyAr": "تقيؤ أو خمول أو طفح. رد الفعل المكتوب مرة يحمي الحيوان من الدواء نفسه ثانية.",
+     "tasks": [
+      {
+       "id": "b3t1",
+       "en": "Add any reaction",
+       "ar": "أضف أي رد فعل"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "titleEn": "Keep the prescription photo",
+     "titleAr": "احفظ صورة الوصفة",
+     "bodyEn": "Pharmacies and emergency clinics ask for it, and a photo is faster than a call to the daytime vet at midnight.",
+     "bodyAr": "الصيدليات وعيادات الطوارئ تطلبها، والصورة أسرع من مكالمة للطبيب الليلي في منتصف الليل.",
+     "tasks": [
+      {
+       "id": "b4t1",
+       "en": "Photograph the prescription",
+       "ar": "صوّر الوصفة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vet",
+   "titleEn": "Vet visits and bills",
+   "titleAr": "الزيارات والفواتير",
+   "subtitleEn": "The bill is also a record of what was ruled out.",
+   "subtitleAr": "الفاتورة سجل لما استُبعد أيضاً.",
+   "items": [
+    {
+     "id": "c1",
+     "titleEn": "Log the visit with its reason",
+     "titleAr": "سجّل الزيارة ب سببها",
+     "bodyEn": "Limping, not eating, the annual check. The reason plus the outcome is what makes the next visit faster.",
+     "bodyAr": "عرج أو رفض طعام أو الفحص السنوي. السبب مع النتيجة هو ما يجعل الزيارة القادمة أسرع.",
+     "tasks": [
+      {
+       "id": "c1t1",
+       "en": "Add the visit and the reason",
+       "ar": "أضف الزيارة والسبب"
+      },
+      {
+       "id": "c1t2",
+       "en": "Note the outcome",
+       "ar": "دوّن النتيجة"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "titleEn": "Photograph the itemised bill",
+     "titleAr": "صوّر الفاتورة المفصلة",
+     "bodyEn": "Itemised bills show what was done, which matters for insurance claims and for knowing what a procedure actually costs next time.",
+     "bodyAr": "الفاتورة المفصلة تُظهر ما أُجري، وهذا مهم لمطالبات التأمين ولمعرفة تكلفة الإجراء فعلاً في المرة القادمة.",
+     "tasks": [
+      {
+       "id": "c2t1",
+       "en": "Photograph the bill",
+       "ar": "صوّر الفاتورة"
+      },
+      {
+       "id": "c2t2",
+       "en": "Enter the total cost",
+       "ar": "أدخل التكلفة الإجمالية"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "titleEn": "Check what insurance covers before you need it",
+     "titleAr": "تحقق من التغطية قبل الحاجة",
+     "bodyEn": "Most pet policies exclude pre-existing conditions and have an age limit. Reading it once when the animal is young is worth more than reading it during an emergency.",
+     "bodyAr": "معظم بوالص الحيوانات تستثني الحالات السابقة ولها حد عمري. قراءتها مرة والحيوان صغير أثمن من قراءتها في طارئ.",
+     "tasks": [
+      {
+       "id": "c3t1",
+       "en": "Find the exclusions",
+       "ar": "اعرف الاستثناءات"
+      },
+      {
+       "id": "c3t2",
+       "en": "Write the claim line",
+       "ar": "اكتب خط المطالبات"
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "titleEn": "Record the clinic that has the file",
+     "titleAr": "سجّل العيادة التي لديها الملف",
+     "bodyEn": "One main clinic and one emergency number. In a bad hour nobody wants to search for the number of the place that treated the animal last year.",
+     "bodyAr": "عيادة رئيسية ورقم طوارئ واحد. في ساعة سيئة لا يريد أحد البحث عن رقم المكان الذي عالج الحيوان العام الماضي.",
+     "tasks": [
+      {
+       "id": "c4t1",
+       "en": "Add the clinic details",
+       "ar": "أضف بيانات العيادة"
+      },
+      {
+       "id": "c4t2",
+       "en": "Add the emergency number",
+       "ar": "أضف رقم الطوارئ"
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "titleEn": "Total the year once",
+     "titleAr": "اجمع السنة مرة",
+     "bodyEn": "Vet, food, medicine, grooming. The number decides whether insurance is worth it and what to set aside monthly.",
+     "bodyAr": "البيطري والطعام والدواء والعناية. الرقم يحدد إن كان التأمين يستحق وما يُخصص شهرياً.",
+     "tasks": [
+      {
+       "id": "c5t1",
+       "en": "Add up the year",
+       "ar": "اجمع السنة"
+      },
+      {
+       "id": "c5t2",
+       "en": "Decide the monthly set-aside",
+       "ar": "حدد المخصص الشهري"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daily",
+   "titleEn": "Food, weight and daily care",
+   "titleAr": "الطعام والوزن والعناية اليومية",
+   "subtitleEn": "The boring entries are the ones that catch problems.",
+   "subtitleAr": "القيود المملة هي التي تكتشف المشاكل.",
+   "items": [
+    {
+     "id": "d1",
+     "titleEn": "Note the food that works",
+     "titleAr": "دوّن الطعام الذي يناسب",
+     "bodyEn": "Brand, type and the amount. When a food is discontinued or a stomach turns, the record of what was eaten is the first thing the vet asks about.",
+     "bodyAr": "الماركة والنوع والكمية. حين يتوقف طعام أو تضطرب معدة، سجل ما أُكل أول ما يسأل عنه البيطري.",
+     "tasks": [
+      {
+       "id": "d1t1",
+       "en": "Add the current food",
+       "ar": "أضف الطعام الحالي"
+      },
+      {
+       "id": "d1t2",
+       "en": "Note the daily amount",
+       "ar": "دوّن الكمية اليومية"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "titleEn": "Keep a monthly weight entry",
+     "titleAr": "احفظ قيد وزن شهري",
+     "bodyEn": "Same scale, same time of day. The trend is the information; a single number is noise.",
+     "bodyAr": "الميزان نفسه والوقت نفسه من اليوم. الاتجاه هو المعلومة، والرقم الواحد ضجيج.",
+     "tasks": [
+      {
+       "id": "d2t1",
+       "en": "Weigh monthly",
+       "ar": "زِن شهرياً"
+      },
+      {
+       "id": "d2t2",
+       "en": "Check the change percentage",
+       "ar": "تحقق من نسبة التغير"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "titleEn": "Record grooming and parasite treatment",
+     "titleAr": "سجّل العناية وعلاج الطفيليات",
+     "bodyEn": "Flea and tick treatments are monthly or quarterly and easy to double. A dated entry stops the second dose.",
+     "bodyAr": "علاجات البراغيث والقراد شهرية أو ربع سنوية ويسهل تكرارها. القيد المؤرخ يمنع الجرعة الثانية.",
+     "tasks": [
+      {
+       "id": "d3t1",
+       "en": "Add the last treatment date",
+       "ar": "أضف تاريخ آخر علاج"
+      },
+      {
+       "id": "d3t2",
+       "en": "Set the next one",
+       "ar": "اضبط التالي"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "travel",
+   "titleEn": "Travel and emergencies",
+   "titleAr": "السفر والطوارئ",
+   "subtitleEn": "Two situations where the record is the difference.",
+   "subtitleAr": "حالتان يكون فيهما السجل هو الفرق.",
+   "items": [
+    {
+     "id": "e1",
+     "titleEn": "Check the entry rules before booking",
+     "titleAr": "تحقق من شروط الدخول قبل الحجز",
+     "bodyEn": "Rabies vaccination timing, a health certificate and sometimes a tapeworm treatment, each with its own window. Rules are per country and change.",
+     "bodyAr": "توقيت تطعيم السعار وشهادة صحية وأحياناً علاج دودة شريطية، لكل منها نافذة زمنية. القواعد لكل دولة وتتغير.",
+     "tasks": [
+      {
+       "id": "e1t1",
+       "en": "Check the destination rules",
+       "ar": "تحقق من قواعد الوجهة"
+      },
+      {
+       "id": "e1t2",
+       "en": "Book the vet certificate",
+       "ar": "احجز الشهادة البيطرية"
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "titleEn": "Keep the vaccination dates valid",
+     "titleAr": "أبقِ تواريخ التطعيم صالحة",
+     "bodyEn": "A rabies vaccine that lapsed by a week can mean a new primary course and a delayed trip. The next due date in this app is the guard.",
+     "bodyAr": "تطعيم سعار انتهى بأسبوع قد يعني دورة أولية جديدة وتأخير السفر. تاريخ الاستحقاق في التطبيق هو الحارس.",
+     "tasks": [
+      {
+       "id": "e2t1",
+       "en": "Check the rabies date",
+       "ar": "تحقق من تاريخ السعار"
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "titleEn": "Put the emergency numbers where you can find them",
+     "titleAr": "ضع أرقام الطوارئ حيث تجدها",
+     "bodyEn": "The out-of-hours clinic, the poison line if your country has one, and the vet's mobile if they gave it. One entry, no searching.",
+     "bodyAr": "عيادة خارج الدوام وخط السموم إن وُجد في بلدك وهاتف الطبيب إن أعطاه. قيد واحد بلا بحث.",
+     "tasks": [
+      {
+       "id": "e3t1",
+       "en": "Add the out-of-hours clinic",
+       "ar": "أضف عيادة خارج الدوام"
+      },
+      {
+       "id": "e3t2",
+       "en": "Add the poison line",
+       "ar": "أضف خط السموم"
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "titleEn": "Keep a photo of the pet for a lost poster",
+     "titleAr": "احفظ صورة للحيوان لملصق الفقدان",
+     "bodyEn": "A clear recent photo, the chip number and the distinguishing marks in one entry. The first hour matters and it is not the hour to scroll a camera roll.",
+     "bodyAr": "صورة واضحة حديثة ورقم الشريحة والعلامات المميزة في قيد واحد. الساعة الأولى مهمة وليست وقت تصفح الصور.",
+     "tasks": [
+      {
+       "id": "e4t1",
+       "en": "Add a clear photo",
+       "ar": "أضف صورة واضحة"
+      },
+      {
+       "id": "e4t2",
+       "en": "Note the distinguishing marks",
+       "ar": "دوّن العلامات المميزة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dogs",
+   "titleEn": "Dogs: what each stage needs on record",
+   "titleAr": "الكلاب: ما تحتاجه كل مرحلة في السجل",
+   "subtitleEn": "Four stages, and the entries that matter in each one.",
+   "subtitleAr": "أربع مراحل، والقيود المهمة في كل واحدة.",
+   "items": [
+    {
+     "id": "dg1",
+     "titleEn": "Puppy: the first year",
+     "titleAr": "الجرو: السنة الأولى",
+     "bodyEn": "The vaccination course has fixed intervals, and a missed one can restart it. Record each date given, not just the last.",
+     "bodyAr": "دورة التطعيم لها فواصل ثابتة، وتفويت جرعة قد يعيدها من البداية. سجّل كل تاريخ إعطاء لا الأخير فقط.",
+     "tasks": [
+      {
+       "id": "dg1-1",
+       "en": "Add each puppy vaccine date",
+       "ar": "أضف تاريخ كل تطعيم"
+      },
+      {
+       "id": "dg1-2",
+       "en": "Record the microchip",
+       "ar": "سجّل الشريحة"
+      },
+      {
+       "id": "dg1-3",
+       "en": "Note the neutering date if done",
+       "ar": "دوّن تاريخ التعقيم إن أُجري"
+      }
+     ]
+    },
+    {
+     "id": "dg2",
+     "titleEn": "Adult: the yearly rhythm",
+     "titleAr": "البالغ: الإيقاع السنوي",
+     "bodyEn": "Booster, weight, dental check and parasite treatment. Four entries a year is the whole record, and it is what a kennel asks for.",
+     "bodyAr": "الجرعة والوزن وفحص الأسنان وعلاج الطفيليات. أربعة قيود سنوياً هي السجل كله، وهي ما يطلبه بيت الإيواء.",
+     "tasks": [
+      {
+       "id": "dg2-1",
+       "en": "Add the yearly booster",
+       "ar": "أضف الجرعة السنوية"
+      },
+      {
+       "id": "dg2-2",
+       "en": "Add the weight",
+       "ar": "أضف الوزن"
+      }
+     ]
+    },
+    {
+     "id": "dg3",
+     "titleEn": "Senior: what changes",
+     "titleAr": "المسن: ما يتغير",
+     "bodyEn": "Twice-yearly checks, bloodwork and a closer eye on weight. A kilo lost on a small dog is a bigger signal than on a large one.",
+     "bodyAr": "فحصان سنوياً وتحاليل دم ومراقبة أدق للوزن. كيلو مفقود في كلب صغير إشارة أكبر من كلب كبير.",
+     "tasks": [
+      {
+       "id": "dg3-1",
+       "en": "Set the twice-yearly check",
+       "ar": "اضبط الفحص نصف السنوي"
+      }
+     ]
+    },
+    {
+     "id": "dg4",
+     "titleEn": "Dental and ears",
+     "titleAr": "الأسنان والأذنان",
+     "bodyEn": "The two problems that cost the most and are noticed the latest. A dated note after each clean shows a pattern before it becomes surgery.",
+     "bodyAr": "المشكلتان الأغلى والأكثر تأخراً في الاكتشاف. ملاحظة مؤرخة بعد كل تنظيف تُظهر النمط قبل أن يصبح جراحة.",
+     "tasks": [
+      {
+       "id": "dg4-1",
+       "en": "Record each dental clean",
+       "ar": "سجّل كل تنظيف أسنان"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cats",
+   "titleEn": "Cats: what each stage needs on record",
+   "titleAr": "القطط: ما تحتاجه كل مرحلة في السجل",
+   "subtitleEn": "Cats hide illness, so the record is often the first evidence.",
+   "subtitleAr": "القطط تخفي المرض، فالسجل غالباً أول دليل.",
+   "items": [
+    {
+     "id": "ct1",
+     "titleEn": "Kitten: the course",
+     "titleAr": "القطة الصغيرة: الدورة",
+     "bodyEn": "The same fixed intervals as a puppy, plus the feline-specific ones your vet schedules. Record every date given.",
+     "bodyAr": "الفترات الثابتة نفسها كالجرو، مع تطعيمات القطط التي يحددها طبيبك. سجّل كل تاريخ إعطاء.",
+     "tasks": [
+      {
+       "id": "ct1-1",
+       "en": "Add each kitten vaccine",
+       "ar": "أضف كل تطعيم"
+      }
+     ]
+    },
+    {
+     "id": "ct2",
+     "titleEn": "Adult: weight is the early warning",
+     "titleAr": "البالغ: الوزن إنذار مبكر",
+     "bodyEn": "A monthly weigh-in catches thyroid and kidney problems before behaviour changes. Same scale, same time of day.",
+     "bodyAr": "وزن شهري يكتشف مشاكل الغدة والكلى قبل تغير السلوك. الميزان نفسه والوقت نفسه.",
+     "tasks": [
+      {
+       "id": "ct2-1",
+       "en": "Weigh monthly",
+       "ar": "زِن شهرياً"
+      }
+     ]
+    },
+    {
+     "id": "ct3",
+     "titleEn": "Indoor and outdoor risks",
+     "titleAr": "مخاطر الداخل والخارج",
+     "bodyEn": "Parasite treatment depends on whether the cat goes out, and the record proves what was given and when.",
+     "bodyAr": "علاج الطفيليات يعتمد على خروج القطة، والسجل يثبت ما أُعطي ومتى.",
+     "tasks": [
+      {
+       "id": "ct3-1",
+       "en": "Note indoor or outdoor",
+       "ar": "دوّن داخلية أو خارجية"
+      }
+     ]
+    },
+    {
+     "id": "ct4",
+     "titleEn": "Senior: the bloodwork",
+     "titleAr": "المسن: تحاليل الدم",
+     "bodyEn": "Kidney values move slowly and quietly. A yearly panel with its numbers kept is what lets a vet see a trend instead of a snapshot.",
+     "bodyAr": "قيم الكلى تتغير ببطء وصمت. تحليل سنوي بأرقامه المحفوظة يتيح للطبيب رؤية اتجاه لا صورة واحدة.",
+     "tasks": [
+      {
+       "id": "ct4-1",
+       "en": "Keep the bloodwork numbers",
+       "ar": "احفظ أرقام التحاليل"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "symptoms",
+   "titleEn": "What a symptom log should say",
+   "titleAr": "ما يجب أن يقوله سجل الأعراض",
+   "subtitleEn": "Five facts that turn a worry into something a vet can use.",
+   "subtitleAr": "خمس حقائق تحول القلق إلى شيء يستخدمه البيطري.",
+   "items": [
+    {
+     "id": "sy1",
+     "titleEn": "When it started",
+     "titleAr": "متى بدأ",
+     "bodyEn": "The date and the hour, not 'a few days ago'. Sudden and gradual point to different causes.",
+     "bodyAr": "التاريخ والساعة لا «قبل أيام». المفاجئ والتدريجي يشيران إلى أسباب مختلفة.",
+     "tasks": [
+      {
+       "id": "sy1-1",
+       "en": "Write the start date",
+       "ar": "اكتب تاريخ البداية"
+      }
+     ]
+    },
+    {
+     "id": "sy2",
+     "titleEn": "What changed",
+     "titleAr": "ما الذي تغير",
+     "bodyEn": "Eating, drinking, toilet, sleep, movement. A dog that stops drinking is a different case from one that stops eating.",
+     "bodyAr": "الأكل والشرب والحمام والنوم والحركة. كلب توقف عن الشرب حالة مختلفة عن كلب توقف عن الأكل.",
+     "tasks": [
+      {
+       "id": "sy2-1",
+       "en": "Note each change",
+       "ar": "دوّن كل تغير"
+      }
+     ]
+    },
+    {
+     "id": "sy3",
+     "titleEn": "Frequency and amount",
+     "titleAr": "التكرار والكمية",
+     "bodyEn": "Three vomits in a day is a number a vet can act on; 'vomiting' is not. Count, and note the amount roughly.",
+     "bodyAr": "ثلاث مرات تقيؤ في يوم رقم يتصرف به البيطري؛ «تقيؤ» ليس رقماً. أحصِ واذكر الكمية تقريباً.",
+     "tasks": [
+      {
+       "id": "sy3-1",
+       "en": "Count the episodes",
+       "ar": "أحصِ الحالات"
+      }
+     ]
+    },
+    {
+     "id": "sy4",
+     "titleEn": "What was eaten or given",
+     "titleAr": "ما أُكل أو أُعطي",
+     "bodyEn": "Food, treats, medicine, and anything it may have picked up. This is the first question after every poisoning call.",
+     "bodyAr": "الطعام والمكافآت والدواء وأي شيء قد يكون التقطه. هذا أول سؤال بعد كل مكالمة تسمم.",
+     "tasks": [
+      {
+       "id": "sy4-1",
+       "en": "Note the last meals and doses",
+       "ar": "دوّن آخر الوجبات والجرعات"
+      }
+     ]
+    },
+    {
+     "id": "sy5",
+     "titleEn": "Take a photo or a short video",
+     "titleAr": "خذ صورة أو فيديو قصير",
+     "bodyEn": "A limp, a breathing pattern or a twitch is easier to show than to describe, and it survives the wait for the appointment.",
+     "bodyAr": "العرج أو نمط التنفس أو الرجفة أسهل عرضاً من الوصف، ويبقى حتى موعد الزيارة.",
+     "tasks": [
+      {
+       "id": "sy5-1",
+       "en": "Attach a photo or video",
+       "ar": "أرفق صورة أو فيديو"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "travelpapers",
+   "titleEn": "Travel papers by trip type",
+   "titleAr": "أوراق السفر حسب نوع الرحلة",
+   "subtitleEn": "What changes between a car trip, a flight and a border.",
+   "subtitleAr": "ما يتغير بين رحلة بالسيارة وأخرى بالطائرة وثالثة عبر الحدود.",
+   "items": [
+    {
+     "id": "tp1",
+     "titleEn": "Inside the country by car",
+     "titleAr": "داخل البلد بالسيارة",
+     "bodyEn": "Vaccination record, a carrier, water and a familiar blanket. Some accommodation asks for the vaccine page at check-in.",
+     "bodyAr": "سجل التطعيمات وحاملة وماء وبطانية مألوفة. بعض أماكن الإقامة تطلب صفحة التطعيم عند الوصول.",
+     "tasks": [
+      {
+       "id": "tp1-1",
+       "en": "Pack the record",
+       "ar": "احزم السجل"
+      }
+     ]
+    },
+    {
+     "id": "tp2",
+     "titleEn": "By air",
+     "titleAr": "بالطائرة",
+     "bodyEn": "Airline rules on carrier size and cabin versus hold differ, and each has its own booking step. Check the airline's own page, not a blog.",
+     "bodyAr": "قواعد شركات الطيران في حجم الحاملة والمقصورة أو الشحن تختلف، ولكل خطوة حجز. راجع صفحة الشركة لا مدونة.",
+     "tasks": [
+      {
+       "id": "tp2-1",
+       "en": "Check the airline's pet page",
+       "ar": "راجع صفحة الشركة عن الحيوانات"
+      }
+     ]
+    },
+    {
+     "id": "tp3",
+     "titleEn": "Crossing a border",
+     "titleAr": "عبور الحدود",
+     "bodyEn": "Rabies vaccination timing, a health certificate issued within a window, and sometimes a tapeworm treatment. Rules are per country and change, so check the destination's own authority.",
+     "bodyAr": "توقيت تطعيم السعار وشهادة صحية داخل نافذة زمنية وأحياناً علاج دودة شريطية. القواعد لكل دولة وتتغير، فراجع جهة الوجهة نفسها.",
+     "tasks": [
+      {
+       "id": "tp3-1",
+       "en": "Check the destination authority",
+       "ar": "راجع جهة الوجهة"
+      },
+      {
+       "id": "tp3-2",
+       "en": "Book the certificate visit",
+       "ar": "احجز زيارة الشهادة"
+      }
+     ]
+    },
+    {
+     "id": "tp4",
+     "titleEn": "Coming back",
+     "titleAr": "العودة",
+     "bodyEn": "The return can have its own rule and its own window. The most common mistake is a certificate that expired during the trip.",
+     "bodyAr": "العودة قد يكون لها قاعدتها ونافذتها. أشهر خطأ شهادة انتهت خلال الرحلة.",
+     "tasks": [
+      {
+       "id": "tp4-1",
+       "en": "Check the return window",
+       "ar": "تحقق من نافذة العودة"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

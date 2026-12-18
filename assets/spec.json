@@ -1,0 +1,312 @@
+{
+ "id": "petrecords",
+ "package": "com.roidnet.petrecords",
+ "nameEn": "Pet Records: Health & Costs",
+ "nameAr": "سجل الحيوان: الصحة والتكاليف",
+ "taglineEn": "Vaccines, medicine, weight and every vet bill",
+ "taglineAr": "التطعيمات والأدوية والوزن وكل فاتورة بيطرية",
+ "descriptionEn": "One health record per pet: vaccinations with their next due date, medicines, weight, vet visits and what each one cost. Offline, Arabic and English.",
+ "readmeEn": "The vet asks when the last vaccine was and you are not sure. This keeps it: each vaccine with its next due date, each medicine with its dose, the weight over time, and every bill, so the yearly cost of a pet is a number rather than a surprise.",
+ "motif": "paw",
+ "homeVariant": "counter",
+ "defaultCurrency": "USD",
+ "freeLimit": 20,
+ "private": true,
+ "palette": {
+  "paper": "#F5F3EE",
+  "ink": "#1B1A17",
+  "primary": "#5B6B3F",
+  "accent": "#B26B45"
+ },
+ "record": {
+  "oneEn": "Record",
+  "oneAr": "قيد",
+  "manyEn": "Records",
+  "manyAr": "قيود",
+  "titleField": "item",
+  "amountField": "amount",
+  "dateField": "date",
+  "groupField": "pet",
+  "doneField": "done"
+ },
+ "fields": [
+  {
+   "id": "item",
+   "type": "text",
+   "labelEn": "Record",
+   "labelAr": "القيد",
+   "required": true,
+   "hintEn": "Rabies booster, ear drops",
+   "hintAr": "جرعة السعار، قطرة أذن"
+  },
+  {
+   "id": "pet",
+   "type": "text",
+   "labelEn": "Pet",
+   "labelAr": "الحيوان",
+   "hintEn": "Name",
+   "hintAr": "الاسم"
+  },
+  {
+   "id": "kind",
+   "type": "choice",
+   "labelEn": "Type",
+   "labelAr": "النوع",
+   "options": [
+    {
+     "id": "vaccine",
+     "en": "Vaccine",
+     "ar": "تطعيم"
+    },
+    {
+     "id": "medicine",
+     "en": "Medicine",
+     "ar": "دواء"
+    },
+    {
+     "id": "vet",
+     "en": "Vet visit",
+     "ar": "زيارة بيطرية"
+    },
+    {
+     "id": "weight",
+     "en": "Weight",
+     "ar": "الوزن"
+    },
+    {
+     "id": "grooming",
+     "en": "Grooming",
+     "ar": "عناية"
+    },
+    {
+     "id": "food",
+     "en": "Food",
+     "ar": "طعام"
+    },
+    {
+     "id": "other",
+     "en": "Other",
+     "ar": "أخرى"
+    }
+   ]
+  },
+  {
+   "id": "amount",
+   "type": "money",
+   "labelEn": "Cost",
+   "labelAr": "التكلفة"
+  },
+  {
+   "id": "date",
+   "type": "date",
+   "labelEn": "Date",
+   "labelAr": "التاريخ",
+   "required": true
+  },
+  {
+   "id": "nextdue",
+   "type": "date",
+   "labelEn": "Next due",
+   "labelAr": "الاستحقاق القادم"
+  },
+  {
+   "id": "done",
+   "type": "bool",
+   "labelEn": "Done",
+   "labelAr": "أُنجز"
+  },
+  {
+   "id": "note",
+   "type": "note",
+   "labelEn": "Dose or notes",
+   "labelAr": "الجرعة أو ملاحظات"
+  },
+  {
+   "id": "photo",
+   "type": "photo",
+   "labelEn": "Certificate or bill",
+   "labelAr": "الشهادة أو الفاتورة"
+  }
+ ],
+ "tools": [
+  {
+   "id": "yearly",
+   "titleEn": "What the pet costs a year",
+   "titleAr": "كم يكلف الحيوان في السنة",
+   "bodyEn": "Vet, food, medicine and grooming added together. This is the number to plan for, not the monthly food bill alone.",
+   "bodyAr": "البيطري والطعام والدواء والعناية مجموعة. هذا الرقم للتخطيط لا فاتورة الطعام الشهرية وحدها.",
+   "inputs": [
+    {
+     "id": "vet",
+     "labelEn": "Vet and vaccines",
+     "labelAr": "البيطري والتطعيمات",
+     "type": "number"
+    },
+    {
+     "id": "food",
+     "labelEn": "Food",
+     "labelAr": "الطعام",
+     "type": "number"
+    },
+    {
+     "id": "other",
+     "labelEn": "Other",
+     "labelAr": "أخرى",
+     "type": "number"
+    }
+   ],
+   "formula": "sum",
+   "resultLabelEn": "Yearly cost",
+   "resultLabelAr": "التكلفة السنوية",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  },
+  {
+   "id": "monthly",
+   "titleEn": "Cost per month",
+   "titleAr": "التكلفة الشهرية",
+   "bodyEn": "A yearly figure divided by twelve, which is the number that fits a monthly budget.",
+   "bodyAr": "رقم سنوي مقسوم على اثني عشر، وهو الرقم الذي يناسب ميزانية شهرية.",
+   "inputs": [
+    {
+     "id": "year",
+     "labelEn": "Yearly cost",
+     "labelAr": "التكلفة السنوية",
+     "type": "number"
+    },
+    {
+     "id": "months",
+     "labelEn": "Months",
+     "labelAr": "الأشهر",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Per month",
+   "resultLabelAr": "شهرياً",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  },
+  {
+   "id": "weight",
+   "titleEn": "Weight change",
+   "titleAr": "تغير الوزن",
+   "bodyEn": "The percentage between two weighings. A steady change is worth showing the vet.",
+   "bodyAr": "النسبة بين وزنين. التغير المطرد يستحق عرضه على البيطري.",
+   "inputs": [
+    {
+     "id": "now",
+     "labelEn": "Current weight",
+     "labelAr": "الوزن الحالي",
+     "type": "number"
+    },
+    {
+     "id": "before",
+     "labelEn": "Previous weight",
+     "labelAr": "الوزن السابق",
+     "type": "number"
+    }
+   ],
+   "formula": "yield",
+   "resultLabelEn": "Percent of previous",
+   "resultLabelAr": "نسبة من السابق %",
+   "unit": "number",
+   "noteEn": "",
+   "noteAr": ""
+  }
+ ],
+ "strings": {
+  "en": {
+   "intro1Title": "The answer the vet asks for",
+   "intro1Body": "Last vaccine, next due date, current medicine and weight, in one screen per pet.",
+   "intro2Title": "Every bill, one total",
+   "intro2Body": "What the pet actually costs a year, so the next emergency is planned for rather than feared.",
+   "intro3Title": "Works with no signal",
+   "intro3Body": "Clinics and shelters have thick walls. Everything here opens offline.",
+   "tabSignature": "Health",
+   "healthLine": "The health line",
+   "healthLineBody": "Weight over time, and what is due next. A trend is the earliest thing a pet gives you.",
+   "latestWeight": "Latest weight",
+   "sinceFirst": "Since first",
+   "needTwoWeights": "Add a second weight and the curve appears.",
+   "dueNext": "Due next",
+   "dueNextBody": "Set a next due date on a vaccine or treatment and it appears here.",
+   "tabRecords": "Records",
+   "tabTools": "Doses",
+   "tabLibrary": "Care",
+   "tabSettings": "Setup"
+  },
+  "ar": {
+   "intro1Title": "الجواب الذي يسأله البيطري",
+   "intro1Body": "آخر تطعيم وتاريخ الاستحقاق القادم والدواء الحالي والوزن، في شاشة واحدة لكل حيوان.",
+   "intro2Title": "كل فاتورة في إجمالي واحد",
+   "intro2Body": "كم يكلف الحيوان فعلاً في السنة، فيكون الطارئ القادم مخططاً له لا مخيفاً.",
+   "intro3Title": "يعمل بلا شبكة",
+   "intro3Body": "العيادات والملاجئ جدرانها سميكة. كل شيء هنا يُفتح دون إنترنت.",
+   "tabSignature": "الصحة",
+   "healthLine": "خط الصحة",
+   "healthLineBody": "الوزن عبر الوقت وما يستحق لاحقاً. الاتجاه أول ما يمنحه الحيوان.",
+   "latestWeight": "آخر وزن",
+   "sinceFirst": "منذ الأول",
+   "needTwoWeights": "أضف وزناً ثانياً ليظهر المنحنى.",
+   "dueNext": "يستحق لاحقاً",
+   "dueNextBody": "اضبط تاريخ استحقاق على تطعيم أو علاج ليظهر هنا.",
+   "tabRecords": "السجلات",
+   "tabTools": "الجرعات",
+   "tabLibrary": "الرعاية",
+   "tabSettings": "الإعداد"
+  }
+ },
+ "nav": [
+  "signature",
+  "library",
+  "tools",
+  "records",
+  "settings"
+ ],
+ "signatureIcon": "chart",
+ "example": [
+  {
+   "item": "Annual booster",
+   "pet": "Momo",
+   "kind": "vaccine",
+   "amount": 900,
+   "date": "2026-11-02",
+   "nextdue": "2027-11-02",
+   "done": true,
+   "note": "Rabies and combo."
+  },
+  {
+   "item": "Weight check",
+   "pet": "Momo",
+   "kind": "weight",
+   "amount": 0,
+   "date": "2026-12-01",
+   "nextdue": "",
+   "done": true,
+   "note": "4.4 kg, steady."
+  },
+  {
+   "item": "Ear drops",
+   "pet": "Momo",
+   "kind": "medicine",
+   "amount": 450,
+   "date": "2026-12-05",
+   "nextdue": "2026-12-19",
+   "done": false,
+   "note": "Twice a day for two weeks."
+  },
+  {
+   "item": "Ear recheck",
+   "pet": "Momo",
+   "kind": "vet",
+   "amount": 600,
+   "date": "2026-12-05",
+   "nextdue": "2026-12-19",
+   "done": false,
+   "note": "Kadıköy Vet, recheck booked."
+  }
+ ]
+}
