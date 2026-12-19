@@ -134,6 +134,10 @@ Future<void> _loadFonts() async {
 }
 
 Future<AppController> _boot({required bool arabic}) async {
+  // Each capture is its own test, and every one boots the app again. Without
+  // this the second boot hangs on a getInstance() whose completer the previous
+  // test already completed, and the capture test dies on a one-minute timeout.
+  SharedPreferences.resetStatic();
   SharedPreferences.setMockInitialValues({
     'records': jsonEncode(arabic ? _recordsAr : _records),
     'example_active': false,
@@ -166,16 +170,17 @@ void main() {
     await _loadFonts();
   });
 
+  // One boot per language, every frame shot from it. A second boot in the same
+  // file hangs on the prefs completer the first test already completed, and the
+  // run then dies on a one-minute timeout instead of capturing anything.
   for (final arabic in [false, true]) {
     final suffix = arabic ? '_ar' : '';
 
-    testWidgets('capture ${arabic ? 'ar' : 'en'} tabs', (tester) async {
+    testWidgets('capture ${arabic ? 'ar' : 'en'} frames', (tester) async {
       debugDisableShadows = false; // real soft shadows, not solid shapes
       addTearDown(() => debugDisableShadows = true);
-      // ignore: avoid_print
-      debugPrint('BOOT start arabic=\$arabic');
+      SharedPreferences.resetStatic();
       final controller = await _boot(arabic: arabic);
-      debugPrint('BOOT done');
       // Taller than a phone: the lists have room to end above the floating
       // button, and the card bleeds off the bottom of the frame anyway.
       tester.view.physicalSize = const Size(1170, 2900);
@@ -185,7 +190,6 @@ void main() {
       final key = GlobalKey();
       await tester.pumpWidget(RepaintBoundary(key: key, child: RoidApp(controller: controller)));
       await tester.pump(const Duration(milliseconds: 600));
-      debugPrint('PUMPED shell');
 
       final nav = controller.spec.nav.isEmpty
           ? const ['home', 'records', 'library', 'tools', 'settings']
@@ -198,26 +202,14 @@ void main() {
         }
         await _shoot(tester, key, 'tab_${nav[i]}$suffix');
       }
-      await tester.pumpWidget(const SizedBox.shrink());
-    }, timeout: const Timeout(Duration(seconds: 60)));
 
-    testWidgets('capture ${arabic ? 'ar' : 'en'} home', (tester) async {
-      debugDisableShadows = false; // real soft shadows, not solid shapes
-      addTearDown(() => debugDisableShadows = true);
-      // ignore: avoid_print
-      debugPrint('BOOT start arabic=\$arabic');
-      final controller = await _boot(arabic: arabic);
-      debugPrint('BOOT done');
-      // Taller than a phone: the lists have room to end above the floating
-      // button, and the card bleeds off the bottom of the frame anyway.
-      tester.view.physicalSize = const Size(1170, 2900);
-      tester.view.devicePixelRatio = 3.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final key = GlobalKey();
+      // The home page on its own, so the frame carries no navigation bar.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      final homeKey = GlobalKey();
       await tester.pumpWidget(
         RepaintBoundary(
-          key: key,
+          key: homeKey,
           child: AppScope(
             controller: controller,
             child: Builder(
@@ -234,8 +226,8 @@ void main() {
         ),
       );
       await tester.pump(const Duration(milliseconds: 600));
-      await _shoot(tester, key, 'home$suffix');
+      await _shoot(tester, homeKey, 'home$suffix');
       await tester.pumpWidget(const SizedBox.shrink());
-    }, timeout: const Timeout(Duration(seconds: 60)));
+    }, timeout: const Timeout(Duration(seconds: 120)));
   }
 }

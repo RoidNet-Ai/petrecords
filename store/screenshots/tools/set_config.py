@@ -24,8 +24,12 @@ APP = {
 APPLE = [
     # offset scrolls the capture up inside the card so the app's own kicker
     # line does not repeat the app name printed above the headline.
-    ("tab_signature", 48, "Weight over time, and what is due next",
-                          "الوزن عبر الوقت، وما يحين موعده"),
+    # Offset 0: at 48 the app's own section heading was clipped by the card's
+    # top edge. The headline no longer repeats the app's section line either -
+    # that line ("Weight over time, and what is due next") is the app's copy and
+    # stays as it is; the frame's claim is what changes.
+    ("tab_signature", 40, "A chart a vet can read at a glance",
+                         "رسم بياني يقرأه الطبيب بنظرة"),
     ("tab_records",   48, "Every visit and every bill, in one list",
                           "كل زيارة وكل فاتورة في قائمة واحدة"),
     ("tab_library",   48, "The questions a clinic asks, answered before you go",
