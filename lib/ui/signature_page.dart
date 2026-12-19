@@ -2,10 +2,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/l10n.dart';
+import '../core/year_summary.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import '../ui/record_editor.dart';
 import '../ui/widgets.dart';
+
+/// The label the app already uses for a kind, taken from the spec's own choice
+/// field, so the summary never invents a second name for the same thing.
+String _kindLabel(AppController c, String id) {
+  for (final f in c.spec.fields) {
+    if (f.id != 'kind') continue;
+    for (final o in f.options) {
+      if (o.id == id) return o.label(c.arabic);
+    }
+  }
+  return id;
+}
 
 /// The health line: weight over time as a curve, with what is due next under
 /// it. A trend is the earliest thing a pet gives you.
@@ -44,6 +57,12 @@ class SignaturePage extends StatelessWidget {
       final db = parseDate(b['nextdue'])!;
       return da.compareTo(db);
     });
+
+    final year = yearSummary(
+      c.records,
+      year: DateTime.now().year,
+      dateField: c.spec.record.dateField,
+    );
 
     final latest = values.isEmpty ? 0.0 : values.last;
     final first = values.isEmpty ? 0.0 : values.first;
@@ -148,6 +167,78 @@ class SignaturePage extends StatelessWidget {
                 ],
               ),
             ),
+          const SizedBox(height: 20),
+          Text(s.t('theYear'), style: theme.textTheme.titleLarge),
+          const SizedBox(height: 8),
+          SectionCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Figure(
+                        value: formatAmount(year.total, c.currency),
+                        label: s.t('spentThisYear'),
+                        size: 26,
+                      ),
+                    ),
+                    Expanded(
+                      child: Figure(
+                        value: '${year.counted}',
+                        label: s.t('recordsCounted'),
+                        size: 26,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                if (year.parts.isEmpty)
+                  Text(s.t('noCostThisYear'), style: theme.textTheme.bodyMedium)
+                else ...[
+                  for (final part in year.parts)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              _kindLabel(c, part.key),
+                              style: theme.textTheme.bodyMedium,
+                            ),
+                          ),
+                          Text(formatAmount(part.value, c.currency),
+                              style: theme.textTheme.bodyMedium),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: 4),
+                  // The sum, in words, from the rows directly above it.
+                  Text(
+                    year.parts.length > 5
+                        ? s.t('yearReconcileMany', {
+                            'count': '${year.parts.length}',
+                            'total': formatAmount(year.total, c.currency),
+                          })
+                        : s.t('yearReconcile', {
+                            'parts': year.parts
+                                .map((e) => formatAmount(e.value, c.currency))
+                                .join(' + '),
+                            'total': formatAmount(year.total, c.currency),
+                          }),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+                if (year.withoutCost > 0) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    s.tn('yearNoCost', year.withoutCost),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+              ],
+            ),
+          ),
         ],
       ),
     );

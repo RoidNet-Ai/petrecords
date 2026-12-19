@@ -253,7 +253,17 @@
    "dueOverdue.one": "{n} day overdue",
    "dueOverdue.two": "{n} days overdue",
    "dueOverdue.few": "{n} days overdue",
-   "dueOverdue.many": "{n} days overdue"
+   "dueOverdue.many": "{n} days overdue",
+   "theYear": "The year",
+   "spentThisYear": "Spent this year",
+   "recordsCounted": "Records with a cost",
+   "noCostThisYear": "Nothing with a cost is dated this year yet.",
+   "yearReconcile": "{parts} = {total} this year",
+   "yearReconcileMany": "{count} categories = {total} this year",
+   "yearNoCost.one": "{n} record has no cost and is not counted.",
+   "yearNoCost.two": "{n} records have no cost and are not counted.",
+   "yearNoCost.few": "{n} records have no cost and are not counted.",
+   "yearNoCost.many": "{n} records have no cost and are not counted."
   },
   "ar": {
    "intro1Title": "الجواب الذي يسأله البيطري",
@@ -282,7 +292,17 @@
    "dueOverdue.one": "متأخر يوماً واحداً",
    "dueOverdue.two": "متأخر يومين",
    "dueOverdue.few": "متأخر {n} أيام",
-   "dueOverdue.many": "متأخر {n} يوماً"
+   "dueOverdue.many": "متأخر {n} يوماً",
+   "theYear": "العام",
+   "spentThisYear": "ما أُنفق هذا العام",
+   "recordsCounted": "سجلات بتكلفة",
+   "noCostThisYear": "لا يوجد بعد سجل بتكلفة مؤرخ في هذا العام.",
+   "yearReconcile": "{parts} = {total} هذا العام",
+   "yearReconcileMany": "{count} فئات = {total} هذا العام",
+   "yearNoCost.one": "سجل واحد بلا تكلفة ولا يُحتسب.",
+   "yearNoCost.two": "سجلان بلا تكلفة ولا يُحتسبان.",
+   "yearNoCost.few": "{n} سجلات بلا تكلفة ولا تُحتسب.",
+   "yearNoCost.many": "{n} سجلاً بلا تكلفة ولا يُحتسب."
   }
  },
  "nav": [
