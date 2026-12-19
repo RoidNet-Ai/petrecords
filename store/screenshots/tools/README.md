@@ -79,3 +79,16 @@ When a capture changes, re-run the build; when a screen is added, add a line to
 `set_config.py` and a matching capture test in `test/`. The generator has no
 copy of the app's data and cannot invent a screen, which is what keeps the set
 honest.
+
+## Capturing: one test, two languages
+
+`test/store_shots_test.dart` writes every capture in a single `testWidgets`: it
+boots the app in English, shoots its six screens, then boots it again in Arabic
+and shoots the same six. Keep it that way. Split into two tests, the second one
+hangs: the prefs instance the first test completed never resolves again in the
+same process, so the run sits until its timeout and writes nothing for the
+second language. It was proved by running the Arabic test alone (`flutter test
+--plain-name 'capture ar frames'`), which passed in one second, while the same
+code as a second test in the file hung for the full minute. One test, two boots,
+twelve captures, three seconds. Anyone adding a third language adds a third
+boot inside the same test, not a third test.
