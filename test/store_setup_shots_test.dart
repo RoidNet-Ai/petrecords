@@ -89,10 +89,23 @@ void main() {
     await _loadFonts();
   });
 
-  for (final arabic in [false, true]) {
-    testWidgets('capture ${arabic ? 'ar' : 'en'} setup', (tester) async {
-      debugDisableShadows = false; // real soft shadows, not solid shapes
-      addTearDown(() => debugDisableShadows = true);
+  // Both languages in one test. A second test in the same file hangs: the
+  // prefs instance the first test completed never resolves again, so the run
+  // sits until its timeout with nothing captured for the second language. The
+  // sibling harness (store_shots_test.dart) boots both languages the same way
+  // for the same reason. Verified here too: `--plain-name 'capture ar setup'`
+  // on its own passed in 1s; as the second test in the file it hung for the
+  // full minute.
+  testWidgets('capture en and ar setup', (tester) async {
+    debugDisableShadows = false; // real soft shadows, not solid shapes
+    addTearDown(() => debugDisableShadows = true);
+    // Taller than a phone: the page has to end inside the frame, not at the fold.
+    tester.view.physicalSize = const Size(1170, 2900);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    for (final arabic in [false, true]) {
       SharedPreferences.setMockInitialValues({
         'records': jsonEncode(arabic ? _recordsAr : _records),
         'example_active': false,
@@ -101,11 +114,6 @@ void main() {
         if (arabic) 'language': 'ar',
       });
       final controller = await AppController.load();
-      // Taller than a phone: the page has to end inside the frame, not at the fold.
-      tester.view.physicalSize = const Size(1170, 2900);
-      tester.view.devicePixelRatio = 3.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
       final key = GlobalKey();
       await tester.pumpWidget(RepaintBoundary(key: key, child: RoidApp(controller: controller)));
       await tester.pump(const Duration(milliseconds: 600));
@@ -122,7 +130,10 @@ void main() {
             .writeAsBytesSync(bytes!.buffer.asUint8List());
         image.dispose();
       });
+      // Flush the dispose frame before the next boot: without this pump the
+      // next language starts on top of the previous tree.
       await tester.pumpWidget(const SizedBox.shrink());
-    }, timeout: const Timeout(Duration(seconds: 60)));
-  }
+      await tester.pump();
+    }
+  }, timeout: const Timeout(Duration(seconds: 180)));
 }
