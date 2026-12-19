@@ -176,7 +176,9 @@ void main() {
       print('BOOT start arabic=\$arabic');
       final controller = await _boot(arabic: arabic);
       print('BOOT done');
-      tester.view.physicalSize = const Size(1170, 2400);
+      // Taller than a phone: the lists have room to end above the floating
+      // button, and the card bleeds off the bottom of the frame anyway.
+      tester.view.physicalSize = const Size(1170, 2900);
       tester.view.devicePixelRatio = 3.0;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
@@ -206,7 +208,9 @@ void main() {
       print('BOOT start arabic=\$arabic');
       final controller = await _boot(arabic: arabic);
       print('BOOT done');
-      tester.view.physicalSize = const Size(1170, 2400);
+      // Taller than a phone: the lists have room to end above the floating
+      // button, and the card bleeds off the bottom of the frame anyway.
+      tester.view.physicalSize = const Size(1170, 2900);
       tester.view.devicePixelRatio = 3.0;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);

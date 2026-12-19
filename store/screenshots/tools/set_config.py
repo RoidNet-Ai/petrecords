@@ -24,11 +24,11 @@ APP = {
 APPLE = [
     # offset scrolls the capture up inside the card so the app's own kicker
     # line does not repeat the app name printed above the headline.
-    ("tab_signature", 36, "Weight over time, and what is due next",
+    ("tab_signature", 48, "Weight over time, and what is due next",
                           "الوزن عبر الوقت، وما يحين موعده"),
-    ("tab_records",   36, "Every visit and every bill, in one list",
+    ("tab_records",   48, "Every visit and every bill, in one list",
                           "كل زيارة وكل فاتورة في قائمة واحدة"),
-    ("tab_library",   36, "The questions a clinic asks, answered before you go",
+    ("tab_library",   48, "The questions a clinic asks, answered before you go",
                           "أسئلة العيادة، بأجوبتها قبل أن تذهب"),
     ("tab_settings",  40, "Your records leave as a file you own",
                           "سجلاتك تخرج ملفاً تملكه"),
