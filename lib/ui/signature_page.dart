@@ -105,7 +105,14 @@ class SignaturePage extends StatelessWidget {
                       child: Figure(
                         value: values.length < 2
                             ? '—'
-                            : '${change >= 0 ? '+' : ''}${change.toStringAsFixed(1)}%',
+                            // Sign and digits are one left-to-right run:
+                            // without the isolate an Arabic paragraph puts the
+                            // plus at the right end and "10.3%+" is what the
+                            // reader sees. FSI…PDI keeps it as written.
+                            : bidiIsolated(
+                                '${change >= 0 ? '+' : ''}'
+                                '${change.toStringAsFixed(1)}%',
+                              ),
                         label: s.t('sinceFirst'),
                         color: change.abs() > 10 ? p.accent : p.primary,
                         size: 26,
