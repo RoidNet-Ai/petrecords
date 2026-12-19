@@ -21,7 +21,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:petrecords/app.dart';
 import 'package:petrecords/core/theme.dart';
 import 'package:petrecords/data/store.dart';
-import 'package:petrecords/ui/home_page.dart';
+import 'package:petrecords/ui/signature_page.dart';
 
 const _records = [
   {'item': 'Annual booster', 'pet': 'Momo', 'kind': 'vaccine', 'amount': 900, 'date': '2026-11-02', 'nextdue': '2027-11-02', 'done': true, 'note': 'Rabies and combo.'},
@@ -220,7 +220,7 @@ void main() {
                 locale: arabic ? const Locale('ar') : const Locale('en'),
                 supportedLocales: const [Locale('en'), Locale('ar')],
                 localizationsDelegates: GlobalMaterialLocalizations.delegates,
-                home: const HomePage(),
+                home: const SignaturePage(),
               ),
             ),
           ),
