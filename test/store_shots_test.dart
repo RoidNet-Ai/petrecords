@@ -30,12 +30,15 @@ const _records = [
   {'item': 'Dental scaling', 'pet': 'Momo', 'kind': 'vet', 'amount': 1600, 'date': '2026-12-12', 'nextdue': '2027-12-12', 'done': true, 'note': 'Under sedation.'},
   {'item': 'Flea treatment', 'pet': 'Lulu', 'kind': 'medicine', 'amount': 320, 'date': '2026-12-05', 'nextdue': '2027-01-05', 'done': true, 'note': 'Monthly pipette.'},
   {'item': 'Spay', 'pet': 'Lulu', 'kind': 'vet', 'amount': 2400, 'date': '2026-11-20', 'nextdue': '', 'done': true, 'note': 'Recovered in four days.'},
+  {'item': 'Weight check', 'pet': 'Lulu', 'kind': 'weight', 'amount': null, 'weight': 2.9, 'date': '2026-09-14', 'nextdue': '', 'done': true, 'note': 'First weighing at home.'},
+  {'item': 'Weight check', 'pet': 'Lulu', 'kind': 'weight', 'amount': null, 'weight': 3.0, 'date': '2026-10-14', 'nextdue': '', 'done': true, 'note': 'Steady.'},
   {'item': 'Weight check', 'pet': 'Lulu', 'kind': 'weight', 'amount': null, 'weight': 3.0, 'date': '2026-11-14', 'nextdue': '', 'done': true, 'note': 'After the spay.'},
+  {'item': 'Weight check', 'pet': 'Lulu', 'kind': 'weight', 'amount': null, 'weight': 3.1, 'date': '2026-12-05', 'nextdue': '', 'done': true, 'note': 'Starting to climb.'},
   {'item': 'Weight check', 'pet': 'Lulu', 'kind': 'weight', 'amount': null, 'weight': 3.2, 'date': '2026-12-14', 'nextdue': '', 'done': true, 'note': 'Two hundred grams up.'},
   {'item': 'Grooming', 'pet': 'Lulu', 'kind': 'groom', 'amount': 260, 'date': '2026-12-16', 'nextdue': '2027-02-16', 'done': true, 'note': 'Coat trimmed.'},
   {'item': 'Food 3kg', 'pet': 'Momo', 'kind': 'food', 'amount': 540, 'date': '2026-12-10', 'nextdue': '2027-01-10', 'done': true, 'note': 'Same brand.'},
-  {'item': 'Microchip update', 'pet': 'Momo', 'kind': 'vet', 'amount': 120, 'date': '2026-12-18', 'nextdue': '', 'done': false, 'note': 'Owner phone changed.'},
-  {'item': 'Nail trim', 'pet': 'Lulu', 'kind': 'groom', 'amount': 90, 'date': '2026-12-19', 'nextdue': '2027-01-19', 'done': false, 'note': ''},
+  {'item': 'Microchip update', 'pet': 'Momo', 'kind': 'vet', 'amount': 120, 'date': '2026-12-02', 'nextdue': '', 'done': false, 'note': 'Owner phone changed.'},
+  {'item': 'Nail trim', 'pet': 'Lulu', 'kind': 'groom', 'amount': 90, 'date': '2026-12-03', 'nextdue': '2027-01-19', 'done': false, 'note': ''},
 ];
 
 
@@ -92,12 +95,15 @@ const _recordsAr = [
   {'item': 'تنظيف الأسنان', 'pet': 'مومو', 'kind': 'vet', 'amount': 1600, 'date': '2026-12-12', 'nextdue': '2027-12-12', 'done': true, 'note': 'تحت التهدئة.'},
   {'item': 'علاج البراغيث', 'pet': 'لولو', 'kind': 'medicine', 'amount': 320, 'date': '2026-12-05', 'nextdue': '2027-01-05', 'done': true, 'note': 'قطرة شهرية.'},
   {'item': 'تعقيم', 'pet': 'لولو', 'kind': 'vet', 'amount': 2400, 'date': '2026-11-20', 'nextdue': '', 'done': true, 'note': 'تعافت في أربعة أيام.'},
+  {'item': 'قياس الوزن', 'pet': 'لولو', 'kind': 'weight', 'amount': null, 'weight': 2.9, 'date': '2026-09-14', 'nextdue': '', 'done': true, 'note': 'أول وزن في البيت.'},
+  {'item': 'قياس الوزن', 'pet': 'لولو', 'kind': 'weight', 'amount': null, 'weight': 3.0, 'date': '2026-10-14', 'nextdue': '', 'done': true, 'note': 'ثابت.'},
   {'item': 'قياس الوزن', 'pet': 'لولو', 'kind': 'weight', 'amount': null, 'weight': 3.0, 'date': '2026-11-14', 'nextdue': '', 'done': true, 'note': 'بعد التعقيم.'},
+  {'item': 'قياس الوزن', 'pet': 'لولو', 'kind': 'weight', 'amount': null, 'weight': 3.1, 'date': '2026-12-05', 'nextdue': '', 'done': true, 'note': 'بدأ يزيد.'},
   {'item': 'قياس الوزن', 'pet': 'لولو', 'kind': 'weight', 'amount': null, 'weight': 3.2, 'date': '2026-12-14', 'nextdue': '', 'done': true, 'note': 'مئتا غرام زيادة.'},
   {'item': 'تنظيف الشعر', 'pet': 'لولو', 'kind': 'groom', 'amount': 260, 'date': '2026-12-16', 'nextdue': '2027-02-16', 'done': true, 'note': 'تقليم الفرو.'},
   {'item': 'طعام 3 كجم', 'pet': 'مومو', 'kind': 'food', 'amount': 540, 'date': '2026-12-10', 'nextdue': '2027-01-10', 'done': true, 'note': 'نفس النوع.'},
-  {'item': 'تحديث الشريحة', 'pet': 'مومو', 'kind': 'vet', 'amount': 120, 'date': '2026-12-18', 'nextdue': '', 'done': false, 'note': 'تغيّر رقم الهاتف.'},
-  {'item': 'تقليم الأظافر', 'pet': 'لولو', 'kind': 'groom', 'amount': 90, 'date': '2026-12-19', 'nextdue': '2027-01-19', 'done': false, 'note': ''},
+  {'item': 'تحديث الشريحة', 'pet': 'مومو', 'kind': 'vet', 'amount': 120, 'date': '2026-12-02', 'nextdue': '', 'done': false, 'note': 'تغيّر رقم الهاتف.'},
+  {'item': 'تقليم الأظافر', 'pet': 'لولو', 'kind': 'groom', 'amount': 90, 'date': '2026-12-03', 'nextdue': '2027-01-19', 'done': false, 'note': ''},
 ];
 
 
@@ -151,6 +157,10 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
 }
 
 void main() {
+  // The test renderer draws shadows as solid shapes by default, which turns a
+  // soft button shadow into a black ring. Draw the real shadow.
+  debugDisableShadows = false;
+
   setUpAll(() async {
     Directory(captureDir()).createSync(recursive: true);
     await _loadFonts();
@@ -160,6 +170,8 @@ void main() {
     final suffix = arabic ? '_ar' : '';
 
     testWidgets('capture ${arabic ? 'ar' : 'en'} tabs', (tester) async {
+      debugDisableShadows = false; // real soft shadows, not solid shapes
+      addTearDown(() => debugDisableShadows = true);
       // ignore: avoid_print
       print('BOOT start arabic=\$arabic');
       final controller = await _boot(arabic: arabic);
@@ -188,6 +200,8 @@ void main() {
     }, timeout: const Timeout(Duration(seconds: 60)));
 
     testWidgets('capture ${arabic ? 'ar' : 'en'} home', (tester) async {
+      debugDisableShadows = false; // real soft shadows, not solid shapes
+      addTearDown(() => debugDisableShadows = true);
       // ignore: avoid_print
       print('BOOT start arabic=\$arabic');
       final controller = await _boot(arabic: arabic);

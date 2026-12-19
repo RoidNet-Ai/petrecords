@@ -62,6 +62,8 @@ void main() {
 
   for (final arabic in [false, true]) {
     testWidgets('capture ${arabic ? 'ar' : 'en'} chapter', (tester) async {
+      debugDisableShadows = false; // real soft shadows, not solid shapes
+      addTearDown(() => debugDisableShadows = true);
       final name = arabic ? 'chapter_ar' : 'chapter';
       final path = '${captureDir()}/$name.png';
       if (File(path).existsSync()) return;

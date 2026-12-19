@@ -22,19 +22,24 @@ APP = {
 
 # capture, offset, caption en, caption ar
 APPLE = [
-    ("tab_signature", 0, "Weight over time, and what is due next",
+    # offset scrolls the capture up inside the card so the app's own kicker
+    # line does not repeat the app name printed above the headline.
+    ("tab_signature", 36, "Weight over time, and what is due next",
                           "الوزن عبر الوقت، وما يحين موعده"),
-    ("tab_records",   0, "Every visit and every bill, in one list",
+    ("tab_records",   36, "Every visit and every bill, in one list",
                           "كل زيارة وكل فاتورة في قائمة واحدة"),
-    ("tab_library",   0, "The questions a clinic asks, answered before you go",
+    ("tab_library",   36, "The questions a clinic asks, answered before you go",
                           "أسئلة العيادة، بأجوبتها قبل أن تذهب"),
-    ("home",          0, "This month's cost, and the one dose that is late",
-                          "مصروف الشهر، والجرعة التي تأخرت"),
+    ("tab_settings",  40, "Your records leave as a file you own",
+                          "سجلاتك تخرج ملفاً تملكه"),
 ]
 
-PLAY = APPLE[:4]
+PLAY = APPLE[:5]
 
 SEARCH = {
+    # home is not a shipped frame: its in-card header repeats the app name
+    # printed above the headline. The search image still uses it, where the
+    # phone is small and the repetition does not read.
     "capture": "home",
     "claim_en": "The vaccine, the dose and the bill in one page",
     "claim_ar": "التطعيم والجرعة والفاتورة في صفحة واحدة",
