@@ -25,7 +25,14 @@ class SignaturePage extends StatelessWidget {
         final db = parseDate(b[c.spec.record.dateField]) ?? DateTime(1970);
         return da.compareTo(db);
       });
-    final values = weights.map((r) => c.amountOf(r).toDouble()).toList();
+    final weightFields = c.spec.fields.where((f) => f.id == 'weight').toList();
+    final weightUnit =
+        weightFields.isEmpty ? '' : weightFields.first.unit(arabic);
+    final values = weights
+        .map((r) => r['weight'])
+        .whereType<num>()
+        .map((v) => v.toDouble())
+        .toList();
     final due = <Map<String, dynamic>>[];
     for (final r in c.records) {
       final next = parseDate(r['nextdue']);
@@ -39,7 +46,8 @@ class SignaturePage extends StatelessWidget {
 
     final latest = values.isEmpty ? 0.0 : values.last;
     final first = values.isEmpty ? 0.0 : values.first;
-    final change = first == 0 ? 0.0 : ((latest - first) / first) * 100;
+    final change =
+        (first == 0 || values.length < 2) ? 0.0 : ((latest - first) / first) * 100;
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
@@ -65,7 +73,10 @@ class SignaturePage extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Figure(
-                        value: latest == 0 ? '—' : latest.toStringAsFixed(1),
+                        value: values.isEmpty
+                            ? '—'
+                            : '${latest.toStringAsFixed(1)}'
+                                '${weightUnit.isEmpty ? '' : ' $weightUnit'}',
                         label: s.t('latestWeight'),
                         size: 26,
                       ),

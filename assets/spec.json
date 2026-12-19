@@ -97,6 +97,14 @@
    "labelAr": "التكلفة"
   },
   {
+   "id": "weight",
+   "type": "number",
+   "labelEn": "Weight",
+   "labelAr": "الوزن",
+   "unitEn": "kg",
+   "unitAr": "كغ"
+  },
+  {
    "id": "date",
    "type": "date",
    "labelEn": "Date",
@@ -282,11 +290,12 @@
    "item": "Weight check",
    "pet": "Momo",
    "kind": "weight",
-   "amount": 0,
+   "amount": null,
+   "weight": 4.4,
    "date": "2026-12-01",
    "nextdue": "",
    "done": true,
-   "note": "4.4 kg, steady."
+   "note": "Steady."
   },
   {
    "item": "Ear drops",
