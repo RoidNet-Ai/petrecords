@@ -137,35 +137,42 @@ class ChapterPage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: p.line),
               ),
-              child: Theme(
-                data: theme.copyWith(dividerColor: Colors.transparent),
-                child: ExpansionTile(
-                  tilePadding: const EdgeInsets.symmetric(horizontal: 14),
-                  childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
-                  title: Text(item.title(arabic), style: theme.textTheme.titleMedium),
-                  children: [
-                    if (item.body(arabic).isNotEmpty)
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: Text(
-                            item.body(arabic),
-                            style: theme.textTheme.bodyLarge,
+              // The ExpansionTile builds a ListTile, and a ListTile inside a
+              // DecoratedBox with a background paints its ink on the box above
+              // it, where the colour hides it. The transparent Material gives
+              // the ink something to land on that is above the card colour.
+              child: Material(
+                type: MaterialType.transparency,
+                child: Theme(
+                  data: theme.copyWith(dividerColor: Colors.transparent),
+                  child: ExpansionTile(
+                    tilePadding: const EdgeInsets.symmetric(horizontal: 14),
+                    childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+                    title: Text(item.title(arabic), style: theme.textTheme.titleMedium),
+                    children: [
+                      if (item.body(arabic).isNotEmpty)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: Text(
+                              item.body(arabic),
+                              style: theme.textTheme.bodyLarge,
+                            ),
                           ),
                         ),
-                      ),
-                    for (final task in item.tasks)
-                      CheckboxListTile(
-                        contentPadding: EdgeInsets.zero,
-                        controlAffinity: ListTileControlAffinity.leading,
-                        value: c.taskDone(task.id),
-                        onChanged: (_) => c.toggleTask(task.id),
-                        title: Text(task.label(arabic), style: theme.textTheme.bodyLarge),
-                      ),
-                  ],
+                      for (final task in item.tasks)
+                        CheckboxListTile(
+                          contentPadding: EdgeInsets.zero,
+                          controlAffinity: ListTileControlAffinity.leading,
+                          value: c.taskDone(task.id),
+                          onChanged: (_) => c.toggleTask(task.id),
+                          title: Text(task.label(arabic), style: theme.textTheme.bodyLarge),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
+                ),
             ),
           const SizedBox(height: 10),
           OutlinedButton(
