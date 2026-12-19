@@ -343,7 +343,7 @@
    "date": "2026-12-05",
    "nextdue": "2026-12-19",
    "done": false,
-   "note": "Twice a day for two weeks."
+   "note": "Dose as the vet wrote it."
   },
   {
    "item": "Ear recheck",
@@ -356,5 +356,96 @@
    "note": "Kadıköy Vet, recheck booked."
   }
  ],
- "descriptionAr": "السجل الذي لا تستطيع عيادة بيطرية أن تسلمه لك: صفحة لكل حيوان فيها آخر تطعيم وموعد الجرعة القادمة، والدواء المستخدم الآن، والوزن وتاريخ قياسه، وكل زيارة، وكم كلّف العام فعلاً. يعمل دون إنترنت، بالعربية والإنجليزية. الحجز وطلب الوصفات يبقيان في تطبيق عيادتك؛ هذه هي النسخة التي تبقى معك."
+ "descriptionAr": "السجل الذي لا تستطيع عيادة بيطرية أن تسلمه لك: صفحة لكل حيوان فيها آخر تطعيم وموعد الجرعة القادمة، والدواء المستخدم الآن، والوزن وتاريخ قياسه، وكل زيارة، وكم كلّف العام فعلاً. يعمل دون إنترنت، بالعربية والإنجليزية. الحجز وطلب الوصفات يبقيان في تطبيق عيادتك؛ هذه هي النسخة التي تبقى معك.",
+ "exampleI18n": {
+  "en": [
+   {
+    "item": "Annual booster",
+    "pet": "Momo",
+    "kind": "vaccine",
+    "amount": 900,
+    "date": "2026-11-02",
+    "nextdue": "2027-11-02",
+    "done": true,
+    "note": "Rabies and combo."
+   },
+   {
+    "item": "Weight check",
+    "pet": "Momo",
+    "kind": "weight",
+    "amount": null,
+    "weight": 4.4,
+    "date": "2026-12-01",
+    "nextdue": "",
+    "done": true,
+    "note": "Steady."
+   },
+   {
+    "item": "Ear drops",
+    "pet": "Momo",
+    "kind": "medicine",
+    "amount": 450,
+    "date": "2026-12-05",
+    "nextdue": "2026-12-19",
+    "done": false,
+    "note": "Dose as the vet wrote it."
+   },
+   {
+    "item": "Ear recheck",
+    "pet": "Momo",
+    "kind": "vet",
+    "amount": 600,
+    "date": "2026-12-05",
+    "nextdue": "2026-12-19",
+    "done": false,
+    "note": "Kadıköy Vet, recheck booked."
+   }
+  ],
+  "ar": [
+   {
+    "item": "التطعيم السنوي",
+    "pet": "Momo",
+    "kind": "vaccine",
+    "amount": 900,
+    "date": "2026-11-02",
+    "nextdue": "2027-11-02",
+    "done": true,
+    "note": "السعار والتطعيم المركب."
+   },
+   {
+    "item": "قياس الوزن",
+    "pet": "Momo",
+    "kind": "weight",
+    "amount": null,
+    "weight": 4.4,
+    "date": "2026-12-01",
+    "nextdue": "",
+    "done": true,
+    "note": "مستقر."
+   },
+   {
+    "item": "قطرة للأذن",
+    "pet": "Momo",
+    "kind": "medicine",
+    "amount": 450,
+    "date": "2026-12-05",
+    "nextdue": "2026-12-19",
+    "done": false,
+    "note": "الجرعة كما كتبها الطبيب."
+   },
+   {
+    "item": "مراجعة الأذن",
+    "pet": "Momo",
+    "kind": "vet",
+    "amount": 600,
+    "date": "2026-12-05",
+    "nextdue": "2026-12-19",
+    "done": false,
+    "note": "عيادة قاضي كوي، الموعد محجوز."
+   }
+  ]
+ },
+ "seedLatinOk": [
+  "Momo"
+ ]
 }
