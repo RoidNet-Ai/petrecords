@@ -28,6 +28,7 @@ store/screenshots/
 ```
 # captures (needs a Flutter SDK; no CI, no macOS runner)
 flutter test test/store_shots_test.dart          # EN and AR tabs + home
+flutter test test/store_setup_shots_test.dart    # setup, at a taller viewport
 flutter test test/store_chapter_shots_test.dart  # one care chapter
 # frames
 cd store/screenshots/tools && python3 render.py --out ../..
@@ -44,7 +45,7 @@ alone; delete it to re-shoot.
 | 01 | health line (weight trend, due next) | Weight over time, and what is due next | الوزن عبر الوقت، وما يحين موعده |
 | 02 | records list with the running total | Every visit and every bill, in one list | كل زيارة وكل فاتورة في قائمة واحدة |
 | 03 | care chapters with progress | The questions a clinic asks, answered before you go | أسئلة العيادة، بأجوبتها قبل أن تذهب |
-| 04 | home | This month's cost, and the one dose that is late | مصروف الشهر، والجرعة التي تأخرت |
+| 04 | setup (export, backup, language) | Your records leave as a file you own | سجلاتك تخرج ملفاً تملكه |
 
 ## Rules the set follows
 
@@ -55,10 +56,19 @@ alone; delete it to re-shoot.
 - The numbers on every card come from the seeded records in the capture test,
   not from invented figures.
 - The phone card bleeds off the bottom of the frame; nothing is cut at the top.
-- Frames not shipped: the calculators tab (three cards and then empty space), the
-  setup tab (its language row prints English and Arabic on one screen, and the
-  purchase block is cut at the fold), the record editor (it calls AppScope.of in
-  initState and throws before it draws - reported to the engine owner).
+- Each capture is scrolled up inside its card by 36-50 logical px so the app's own
+  kicker line does not repeat the app name printed above the headline.
+- Frames not shipped: home (its in-card header is the app name itself, so the
+  repeat cannot be scrolled away), the calculators tab (three cards and then
+  empty space), the record editor (it calls AppScope.of in initState and throws
+  before it draws - reported to the engine owner).
+- Known, still visible in the shipped frames, both app code: the filter chip row
+  is a horizontal scroll with no trailing space, so its last visible chip is cut
+  at the screen edge in English (lib/ui/records_page.dart:106); the care rows put
+  "6 items" beside "7 of 12" because one counts topics and the other counts
+  checklist steps (lib/ui/library_page.dart:80 and :84); and the Arabic weight
+  change renders as "10.3%+" because a leading "+" is neutral in an RTL
+  paragraph (lib/ui/signature_page.dart:108).
 
 ## Palette
 
