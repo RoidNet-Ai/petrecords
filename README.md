@@ -1,6 +1,6 @@
 # Pet Records: Health & Costs
 
-One health record per pet: vaccinations with their next due date, medicines, weight, vet visits and what each one cost. Offline, Arabic and English.
+The record your vet clinic cannot hand you: one page per pet with the last vaccine and the next due date, the medicine in use, weight and the date it was taken, every visit, and what the year actually cost. Works offline, in Arabic and English. Booking and refills stay with your clinic's app; this is the copy you keep.
 
 سجل الحيوان: الصحة والتكاليف
 
