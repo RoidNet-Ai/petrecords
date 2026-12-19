@@ -87,6 +87,39 @@
        "ar": "زِن مرة أخرى الشهر القادم"
       }
      ]
+    },
+    {
+     "id": "v9",
+     "titleEn": "The three-year vaccine that is really one year",
+     "titleAr": "التطعيم الثلاثي الذي هو سنوي فعلاً",
+     "bodyEn": "Rabies and the core vaccines carry an interval that changes by country and by brand, and the certificate in your hand says which. Photograph the sticker page the day it is signed: a lost certificate means a repeat dose and a delay you cannot argue with at a border.",
+     "bodyAr": "السعار والتطعيمات الأساسية لها مدة تتغير بحسب البلد وبحسب الشركة المصنعة، والشهادة التي بيدك تحددها. صوّر صفحة الملصقات يوم توقيعها: الشهادة المفقودة تعني جرعة مكررة وتأخيراً لا يمكن الجدال فيه عند الحدود.",
+     "tasks": [
+      {
+       "id": "v9t1",
+       "en": "Photograph the certificate",
+       "ar": "صوّر الشهادة"
+      },
+      {
+       "id": "v9t2",
+       "en": "Write the next due date",
+       "ar": "اكتب تاريخ الاستحقاق القادم"
+      }
+     ]
+    },
+    {
+     "id": "v10",
+     "titleEn": "What a titre test does not buy",
+     "titleAr": "ما لا يشتريه فحص الأجسام المضادة",
+     "bodyEn": "A titre shows antibodies, not protection, and no border accepts it in place of a valid certificate. It earns its price for an older pet with a reaction history, and it is worth nothing as a way to skip the booster.",
+     "bodyAr": "فحص الأجسام المضادة يُظهر المناعة لا الحماية، ولا تقبله أي حدود بديلاً عن شهادة سارية. يستحق سعره لكبير السن الذي سبق أن تفاعل مع التطعيم، ولا قيمة له كوسيلة لتخطي الجرعة.",
+     "tasks": [
+      {
+       "id": "v10t1",
+       "en": "Ask the vet before testing",
+       "ar": "اسأل الطبيب قبل الفحص"
+      }
+     ]
     }
    ]
   },
@@ -155,6 +188,25 @@
        "id": "b4t1",
        "en": "Photograph the prescription",
        "ar": "صوّر الوصفة"
+      }
+     ]
+    },
+    {
+     "id": "m9",
+     "titleEn": "The dose that changes with weight",
+     "titleAr": "الجرعة التي تتغير مع الوزن",
+     "bodyEn": "A puppy dose at eight weeks is wrong at eight months. Weigh the pet before a course starts and again if it runs past a month; the record keeps both numbers, so the next vet sees the direction of travel rather than a single figure.",
+     "bodyAr": "جرعة الجرو في ثمانية أسابيع خاطئة في ثمانية أشهر. زن الحيوان قبل بدء العلاج ومرة أخرى إن تجاوز شهراً؛ يحفظ السجل الرقمين ليرى الطبيب التالي الاتجاه لا رقماً واحداً.",
+     "tasks": [
+      {
+       "id": "m9t1",
+       "en": "Weigh before the course",
+       "ar": "زن قبل بدء العلاج"
+      },
+      {
+       "id": "m9t2",
+       "en": "Record the weight with the dose",
+       "ar": "سجّل الوزن مع الجرعة"
       }
      ]
     }
@@ -261,6 +313,34 @@
        "ar": "حدد المخصص الشهري"
       }
      ]
+    },
+    {
+     "id": "t9",
+     "titleEn": "Bring the history, not the story",
+     "titleAr": "خذ السجل لا الحكاية",
+     "bodyEn": "The last three weights, the medicines that did not work, the date of the last vaccine. A vet with that in front of them asks fewer questions and repeats fewer tests, and the visit costs less than the one where you reconstruct it from memory.",
+     "bodyAr": "آخر ثلاثة أوزان، والأدوية التي لم تنفع، وتاريخ آخر تطعيم. الطبيب الذي أمامه هذا يسأل أقل ويعيد فحوصاً أقل، وتكون الزيارة أرخص من تلك التي تعيد فيها بناء التاريخ من الذاكرة.",
+     "tasks": [
+      {
+       "id": "t9t1",
+       "en": "Show the record at the desk",
+       "ar": "أظهر السجل في الاستقبال"
+      }
+     ]
+    },
+    {
+     "id": "t10",
+     "titleEn": "A second opinion without the insult",
+     "titleAr": "رأي ثانٍ بلا إهانة",
+     "bodyEn": "Ask for the records rather than for a new opinion, and say you want to be sure before deciding. Most clinics hand them over without a word; the ones that will not have told you something worth knowing.",
+     "bodyAr": "اطلب السجلات بدل طلب رأي جديد، وقل إنك تريد التأكد قبل القرار. معظم العيادات تسلّمها بلا كلمة؛ والتي ترفض تكون قد أخبرتك شيئاً يستحق المعرفة.",
+     "tasks": [
+      {
+       "id": "t10t1",
+       "en": "Ask for the records",
+       "ar": "اطلب السجلات"
+      }
+     ]
     }
    ]
   },
@@ -325,6 +405,25 @@
        "id": "d3t2",
        "en": "Set the next one",
        "ar": "اضبط التالي"
+      }
+     ]
+    },
+    {
+     "id": "d9",
+     "titleEn": "Two numbers worth writing down",
+     "titleAr": "رقمان يستحقان التدوين",
+     "bodyEn": "Weight and water. A cat that drinks more is often ill before it looks ill, and half a kilo on a small dog is a fifth of its body. Both take ten seconds and both change what a vet can do with the visit.",
+     "bodyAr": "الوزن والماء. القطة التي تشرب أكثر تكون مريضة قبل أن تبدو مريضة، ونصف كيلو لكلب صغير خُمس جسمه. كلاهما يستغرق عشر ثوانٍ، وكلاهما يغيّر ما يمكن للطبيب فعله في الزيارة.",
+     "tasks": [
+      {
+       "id": "d9t1",
+       "en": "Record the weight monthly",
+       "ar": "سجّل الوزن شهرياً"
+      },
+      {
+       "id": "d9t2",
+       "en": "Note a change in drinking",
+       "ar": "لاحظ تغير الشرب"
       }
      ]
     }
@@ -631,6 +730,20 @@
        "ar": "أرفق صورة أو فيديو"
       }
      ]
+    },
+    {
+     "id": "s9",
+     "titleEn": "The three signs that are always an emergency",
+     "titleAr": "الثلاثة التي هي طارئة دائماً",
+     "bodyEn": "Breathing that is fast at rest, gums that are pale or blue, and a collapse. Not a call back in the morning and not a wait to see. Everything else can usually wait an hour; these cannot wait ten minutes.",
+     "bodyAr": "تنفّس سريع في الراحة، ولثة شاحبة أو زرقاء، وسقوط مفاجئ. ليست معاودة اتصال في الصباح ولا انتظاراً للملاحظة. ما عداها يمكنه عادةً انتظار ساعة؛ هذه لا تنتظر عشر دقائق.",
+     "tasks": [
+      {
+       "id": "s9t1",
+       "en": "Save the emergency vet number",
+       "ar": "احفظ رقم الطبيب الطارئ"
+      }
+     ]
     }
    ]
   },
@@ -699,6 +812,48 @@
        "id": "tp4-1",
        "en": "Check the return window",
        "ar": "تحقق من نافذة العودة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aging",
+   "titleEn": "The senior years",
+   "titleAr": "سنوات الكبر",
+   "subtitleEn": "What changes at seven, and what to decide early.",
+   "subtitleAr": "ما يتغير في السابعة، وما يُقرر مبكراً.",
+   "items": [
+    {
+     "id": "a1",
+     "titleEn": "Senior pets: what changes at seven",
+     "titleAr": "كبار السن: ما يتغير في السابعة",
+     "bodyEn": "Kidneys, teeth and weight. A yearly blood panel from seven catches the first two while they are cheap to manage, and a scale catches the third before it turns into a diagnosis with a name.",
+     "bodyAr": "الكلى والأسنان والوزن. تحليل دم سنوي من السابعة يلتقط الأولين وهما رخيصان العلاج، والميزان يلتقط الثالث قبل أن يصبح تشخيصاً له اسم.",
+     "tasks": [
+      {
+       "id": "a1t1",
+       "en": "Book the yearly blood panel",
+       "ar": "احجز تحليل الدم السنوي"
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "titleEn": "The decisions to make before the night you must make them",
+     "titleAr": "قرارات تُتخذ قبل الليلة التي تُفرض عليك",
+     "bodyEn": "Who decides, what you are willing to spend, and whether you would put an old pet through surgery it cannot understand. Written on a calm day it is a plan; decided at midnight in a clinic it is a guess.",
+     "bodyAr": "من يقرر، وكم أنت مستعد أن تدفع، وهل تُجري جراحة لكلب مسن لا يفهمها. مكتوبة في يوم هادئ تكون خطة؛ ومتخذة في منتصف الليل في عيادة تكون تخميناً.",
+     "tasks": [
+      {
+       "id": "a2t1",
+       "en": "Write who decides",
+       "ar": "اكتب من يقرر"
+      },
+      {
+       "id": "a2t2",
+       "en": "Write the limit you would spend",
+       "ar": "اكتب الحد الذي تدفعه"
       }
      ]
     }
