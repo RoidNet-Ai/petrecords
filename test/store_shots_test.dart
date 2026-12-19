@@ -170,23 +170,24 @@ void main() {
     await _loadFonts();
   });
 
-  // One boot per language, every frame shot from it. A second boot in the same
-  // file hangs on the prefs completer the first test already completed, and the
-  // run then dies on a one-minute timeout instead of capturing anything.
-  for (final arabic in [false, true]) {
-    final suffix = arabic ? '_ar' : '';
+  // Both languages in one test. A second test in the same file hangs: the
+  // prefs instance the first test completed never resolves again, so the run
+  // sits until its timeout with nothing captured for the second language.
+  // Verified: `--plain-name 'capture ar frames'` on its own passed in 1s, the
+  // same code as the second test in the file hung for the full minute.
+  testWidgets('capture en and ar frames', (tester) async {
+    debugDisableShadows = false; // real soft shadows, not solid shapes
+    addTearDown(() => debugDisableShadows = true);
+    // Taller than a phone: the lists have room to end above the floating
+    // button, and the card bleeds off the bottom of the frame anyway.
+    tester.view.physicalSize = const Size(1170, 2900);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
-    testWidgets('capture ${arabic ? 'ar' : 'en'} frames', (tester) async {
-      debugDisableShadows = false; // real soft shadows, not solid shapes
-      addTearDown(() => debugDisableShadows = true);
-      SharedPreferences.resetStatic();
+    for (final arabic in [false, true]) {
+      final suffix = arabic ? '_ar' : '';
       final controller = await _boot(arabic: arabic);
-      // Taller than a phone: the lists have room to end above the floating
-      // button, and the card bleeds off the bottom of the frame anyway.
-      tester.view.physicalSize = const Size(1170, 2900);
-      tester.view.devicePixelRatio = 3.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
       final key = GlobalKey();
       await tester.pumpWidget(RepaintBoundary(key: key, child: RoidApp(controller: controller)));
       await tester.pump(const Duration(milliseconds: 600));
@@ -228,6 +229,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
       await _shoot(tester, homeKey, 'home$suffix');
       await tester.pumpWidget(const SizedBox.shrink());
-    }, timeout: const Timeout(Duration(seconds: 120)));
-  }
+      await tester.pump();
+    }
+  }, timeout: const Timeout(Duration(seconds: 180)));
 }

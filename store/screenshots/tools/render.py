@@ -10,7 +10,7 @@ Reads captures from the app's captures_dir (store/captures here) and fonts from 
 writes the frames into --out. The repo root is found from this file's path
 (store/screenshots/tools/render.py -> three levels up), or pass --repo.
 """
-import argparse, os, subprocess, sys
+import argparse, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -62,7 +62,18 @@ def frame(shot_cfg, lang, out, profile="apple"):
     src = capture_path(capture, lang)
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
-    shift = "margin-top:-%dpx;" % offset if offset else ""
+    # offset is a row in the capture itself, cropped with PIL before the card is
+    # built. Cropping in css px with a negative margin put the cut at a position
+    # that depended on the card's scale, so the same number landed inside the
+    # app's heading in one language and in the gap above it in the other.
+    shift = ""
+    if offset:
+        from PIL import Image
+        cropped = os.path.join(tempfile.gettempdir(),
+                               "crop_%s_%s_%d.png" % (capture, lang, offset))
+        im = Image.open(src)
+        im.crop((0, offset, im.width, im.height)).save(cropped)
+        src = cropped
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
              "style='display:block;width:396px'></div>" % (shift, src))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]

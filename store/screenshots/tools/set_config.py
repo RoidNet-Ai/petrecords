@@ -28,13 +28,15 @@ APPLE = [
     # top edge. The headline no longer repeats the app's section line either -
     # that line ("Weight over time, and what is due next") is the app's copy and
     # stays as it is; the frame's claim is what changes.
-    ("tab_signature", 40, "A chart a vet can read at a glance",
+    # offsets are rows in the capture; each sits in the blank band above a
+    # section heading so no glyph is ever cut by the card's top edge.
+    ("tab_signature", (115, 118), "A chart a vet can read at a glance",
                          "رسم بياني يقرأه الطبيب بنظرة"),
-    ("tab_records",   48, "Every visit and every bill, in one list",
+    ("tab_records",   (239, 239), "Every visit and every bill, in one list",
                           "كل زيارة وكل فاتورة في قائمة واحدة"),
-    ("tab_library",   48, "The questions a clinic asks, answered before you go",
+    ("tab_library",   (230, 230), "The questions a clinic asks, answered before you go",
                           "أسئلة العيادة، بأجوبتها قبل أن تذهب"),
-    ("tab_settings",  40, "Your records leave as a file you own",
+    ("tab_settings",  (106, 106), "Your records leave as a file you own",
                           "سجلاتك تخرج ملفاً تملكه"),
 ]
 
