@@ -136,7 +136,7 @@ class SignaturePage extends StatelessWidget {
                       title: Text('${r[c.spec.record.titleField] ?? ''}'),
                       subtitle: Text(
                         '${formatDate(parseDate(r['nextdue'])!, arabic)} · '
-                        '${_dueLabel(s, parseDate(r['nextdue'])!, DateTime.now())}',
+                        '${dueStateLabel(s, parseDate(r['nextdue'])!, DateTime.now())}',
                       ),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => Navigator.of(context).push(
@@ -152,17 +152,6 @@ class SignaturePage extends StatelessWidget {
       ),
     );
   }
-}
-
-/// A date alone makes the reader do the arithmetic the screen exists to do:
-/// whether anything is late. Today is "today", a future date is "in N days",
-/// a past one is "N days overdue", each in the form its count asks for.
-String _dueLabel(L s, DateTime due, DateTime now) {
-  final d0 = DateTime(due.year, due.month, due.day);
-  final t0 = DateTime(now.year, now.month, now.day);
-  final days = d0.difference(t0).inDays;
-  if (days == 0) return s.t('dueToday');
-  return days > 0 ? s.tn('dueInDays', days) : s.tn('dueOverdue', -days);
 }
 
 class _WeightCurve extends CustomPainter {
