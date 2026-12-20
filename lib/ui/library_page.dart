@@ -144,34 +144,37 @@ class ChapterPage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: p.line),
               ),
-              child: Theme(
-                data: theme.copyWith(dividerColor: Colors.transparent),
-                child: ExpansionTile(
-                  tilePadding: const EdgeInsets.symmetric(horizontal: 14),
-                  childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
-                  title: Text(item.title(arabic), style: theme.textTheme.titleMedium),
-                  children: [
-                    if (item.body(arabic).isNotEmpty)
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: Text(
-                            item.body(arabic),
-                            style: theme.textTheme.bodyLarge,
-                          ),
-                        ),
-                      ),
-                    for (final task in item.tasks)
-                      CheckboxListTile(
-                        contentPadding: EdgeInsets.zero,
-                        controlAffinity: ListTileControlAffinity.leading,
-                        value: c.taskDone(task.id),
-                        onChanged: (_) => c.toggleTask(task.id),
-                        title: Text(task.label(arabic), style: theme.textTheme.bodyLarge),
-                      ),
-                  ],
-                ),
+              child: Material(
+                color: Colors.transparent,
+                child: Theme(
+                                  data: theme.copyWith(dividerColor: Colors.transparent),
+                                  child: ExpansionTile(
+                                    tilePadding: const EdgeInsets.symmetric(horizontal: 14),
+                                    childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+                                    title: Text(item.title(arabic), style: theme.textTheme.titleMedium),
+                                    children: [
+                                      if (item.body(arabic).isNotEmpty)
+                                        Align(
+                                          alignment: AlignmentDirectional.centerStart,
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(bottom: 10),
+                                            child: Text(
+                                              item.body(arabic),
+                                              style: theme.textTheme.bodyLarge,
+                                            ),
+                                          ),
+                                        ),
+                                      for (final task in item.tasks)
+                                        CheckboxListTile(
+                                          contentPadding: EdgeInsets.zero,
+                                          controlAffinity: ListTileControlAffinity.leading,
+                                          value: c.taskDone(task.id),
+                                          onChanged: (_) => c.toggleTask(task.id),
+                                          title: Text(task.label(arabic), style: theme.textTheme.bodyLarge),
+                                        ),
+                                    ],
+                                  ),
+                                ),
               ),
             ),
           const SizedBox(height: 10),
