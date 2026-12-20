@@ -55,7 +55,7 @@
      "titleEn": "Record the microchip number once",
      "titleAr": "سجّل رقم الشريحة مرة",
      "bodyEn": "Fifteen digits that prove the animal is yours and reconnect it if it is lost. Put it in a note entry that never changes.",
-     "bodyAr": "خمسة عشر رقماً تثبت ملكيتك وتعيد ربط الحيوان إن فُقد. ضعها في قيد ملاحظات لا يتغير.",
+     "bodyAr": "خمسة عشر رقماً تثبت ملكيتك وتعيد الحيوان إلى صاحبه إن ضاع. ضعها في قيد ملاحظات لا يتغير.",
      "tasks": [
       {
        "id": "a3t1",
@@ -74,7 +74,7 @@
      "titleEn": "Keep the weight history",
      "titleAr": "احفظ تاريخ الوزن",
      "bodyEn": "A monthly weight is the cheapest early warning a pet has. Trends show illness before behaviour does.",
-     "bodyAr": "وزن شهري أرخص إنذار مبكر يملكه الحيوان. الاتجاهات تظهر المرض قبل السلوك.",
+     "bodyAr": "الوزن الشهري أرخص إنذار مبكر لدى الحيوان. الاتجاهات تظهر المرض قبل السلوك.",
      "tasks": [
       {
        "id": "a4t1",
@@ -112,7 +112,7 @@
      "titleEn": "What a titre test does not buy",
      "titleAr": "ما لا يشتريه فحص الأجسام المضادة",
      "bodyEn": "A titre shows antibodies, not protection, and no border accepts it in place of a valid certificate. It earns its price for an older pet with a reaction history, and it is worth nothing as a way to skip the booster.",
-     "bodyAr": "فحص الأجسام المضادة يُظهر المناعة لا الحماية، ولا تقبله أي حدود بديلاً عن شهادة سارية. يستحق سعره لكبير السن الذي سبق أن تفاعل مع التطعيم، ولا قيمة له كوسيلة لتخطي الجرعة.",
+     "bodyAr": "فحص الأجسام المضادة يُظهر وجودها لا الحماية، ولا تقبله أي حدود بديلاً عن شهادة سارية. يستحق سعره لكبير السن الذي سبق أن تفاعل مع التطعيم، ولا قيمة له كوسيلة لتخطي الجرعة.",
      "tasks": [
       {
        "id": "v10t1",
@@ -182,7 +182,7 @@
      "titleEn": "Keep the prescription photo",
      "titleAr": "احفظ صورة الوصفة",
      "bodyEn": "Pharmacies and emergency clinics ask for it, and a photo is faster than a call to the daytime vet at midnight.",
-     "bodyAr": "الصيدليات وعيادات الطوارئ تطلبها، والصورة أسرع من مكالمة للطبيب الليلي في منتصف الليل.",
+     "bodyAr": "الصيدليات وعيادات الطوارئ تطلبها، والصورة أسرع من مكالمة للطبيب النهاري في منتصف الليل.",
      "tasks": [
       {
        "id": "b4t1",
@@ -222,7 +222,7 @@
     {
      "id": "c1",
      "titleEn": "Log the visit with its reason",
-     "titleAr": "سجّل الزيارة ب سببها",
+     "titleAr": "سجّل الزيارة بسببها",
      "bodyEn": "Limping, not eating, the annual check. The reason plus the outcome is what makes the next visit faster.",
      "bodyAr": "عرج أو رفض طعام أو الفحص السنوي. السبب مع النتيجة هو ما يجعل الزيارة القادمة أسرع.",
      "tasks": [
@@ -680,7 +680,7 @@
      "titleEn": "What changed",
      "titleAr": "ما الذي تغير",
      "bodyEn": "Eating, drinking, toilet, sleep, movement. A dog that stops drinking is a different case from one that stops eating.",
-     "bodyAr": "الأكل والشرب والحمام والنوم والحركة. كلب توقف عن الشرب حالة مختلفة عن كلب توقف عن الأكل.",
+     "bodyAr": "الأكل والشرب والإخراج والنوم والحركة. كلب توقف عن الشرب حالة مختلفة عن كلب توقف عن الأكل.",
      "tasks": [
       {
        "id": "sy2-1",
