@@ -17,4 +17,3 @@ ios/Flutter/flutter_export_environment.sh
 tool/shots/
 __pycache__/
 *.pyc
-store/captures/
