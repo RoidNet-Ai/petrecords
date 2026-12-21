@@ -31,7 +31,7 @@ flutter test test/store_shots_test.dart          # EN and AR tabs + home
 flutter test test/store_setup_shots_test.dart    # setup, at a taller viewport
 flutter test test/store_chapter_shots_test.dart  # one care chapter
 # frames
-cd store/screenshots/tools && python3 render.py --out ../..
+cd store/screenshots/tools && python3 render.py --out ..
 ```
 
 The captures are written straight to PNG, not compared by the suite, so they are
