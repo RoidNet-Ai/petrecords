@@ -48,3 +48,15 @@ promotional text 170.
 
     EN  One page per pet: the last vaccine, the next due date, the medicine in use, and what the year actually cost.
     AR  صفحة لكل حيوان: آخر تطعيم، وموعد الجرعة القادمة، والدواء المستخدم الآن، وكم كلّف العام فعلاً.
+
+## Links both stores require on the listing
+
+The per-app pages, not the fleet page: a listing must point at a page that
+names the app and its package. The fleet page carries the same text and the
+list of every app, and it is what the per-app page points to at the end.
+
+    EN  Privacy policy: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/petrecords/privacy/en/
+        Terms of use:   https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/petrecords/terms/en/
+
+    AR  سياسة الخصوصية: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/petrecords/privacy/ar/
+        شروط الاستخدام: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/petrecords/terms/ar/
