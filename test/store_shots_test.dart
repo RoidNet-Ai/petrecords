@@ -12,6 +12,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,6 +23,21 @@ import 'package:petrecords/app.dart';
 import 'package:petrecords/core/theme.dart';
 import 'package:petrecords/data/store.dart';
 import 'package:petrecords/ui/signature_page.dart';
+
+/// The instant every frame is drawn at: the day the set was shot. These screens
+/// print dates and countdowns, so a capture taken on the wall clock asserts that
+/// day - a countdown moves a day per day and the frame goes red with no commit
+/// to blame. The harness pins the clock here; lib/ reads it through clock.now().
+final DateTime kShotAt = DateTime.utc(2026, 12, 21, 9, 30);
+
+/// A capture test with the clock frozen at [kShotAt] for the whole body, so
+/// every date on every frame comes from the pin and not from the runner.
+void shotTest(String description, Future<void> Function(WidgetTester tester) body,
+    {Timeout? timeout}) {
+  testWidgets(description,
+      (tester) => withClock(Clock.fixed(kShotAt), () => body(tester)),
+      timeout: timeout);
+}
 
 const _records = [
   {'item': 'Annual booster', 'pet': 'Momo', 'kind': 'vaccine', 'amount': 900, 'date': '2026-11-02', 'nextdue': '2027-11-02', 'done': true, 'note': 'Rabies and combo.'},
@@ -175,7 +191,7 @@ void main() {
   // sits until its timeout with nothing captured for the second language.
   // Verified: `--plain-name 'capture ar frames'` on its own passed in 1s, the
   // same code as the second test in the file hung for the full minute.
-  testWidgets('capture en and ar frames', (tester) async {
+  shotTest('capture en and ar frames', (tester) async {
     debugDisableShadows = false; // real soft shadows, not solid shapes
     addTearDown(() => debugDisableShadows = true);
     // Taller than a phone: the lists have room to end above the floating

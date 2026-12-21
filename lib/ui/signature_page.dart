@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
@@ -60,7 +61,7 @@ class SignaturePage extends StatelessWidget {
 
     final year = yearSummary(
       c.records,
-      year: DateTime.now().year,
+      year: clock.now().year,
       dateField: c.spec.record.dateField,
     );
 
@@ -162,7 +163,7 @@ class SignaturePage extends StatelessWidget {
                       title: Text('${r[c.spec.record.titleField] ?? ''}'),
                       subtitle: Text(
                         '${formatDate(parseDate(r['nextdue'])!, arabic)} · '
-                        '${dueStateLabel(s, parseDate(r['nextdue'])!, DateTime.now())}',
+                        '${dueStateLabel(s, parseDate(r['nextdue'])!, clock.now())}',
                       ),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => Navigator.of(context).push(
