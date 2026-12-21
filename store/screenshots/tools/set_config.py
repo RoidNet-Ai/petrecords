@@ -17,7 +17,7 @@ APP = {
     # Captures live here, not in test/goldens: they are store art, not
     # regression goldens.
     "captures_dir": "store/captures",
-    "captures_commit": "80fe922",
+    "captures_commit": "4c29e62",
 }
 
 # capture, offset, caption en, caption ar
