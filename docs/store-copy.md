@@ -22,3 +22,29 @@ The record your vet clinic cannot hand you: one page per pet with the last vacci
 ## Full description, Arabic
 
 السجل الذي لا تستطيع عيادة بيطرية أن تسلمه لك: صفحة لكل حيوان فيها آخر تطعيم وموعد الجرعة القادمة، والدواء المستخدم الآن، والوزن وتاريخ قياسه، وكل زيارة، وكم كلّف العام فعلاً. يعمل دون إنترنت، بالعربية والإنجليزية. الحجز وطلب الوصفات يبقيان في تطبيق عيادتك؛ هذه هي النسخة التي تبقى معك.
+
+## App Store
+
+Apple indexes the subtitle and the keywords; a listing without them is
+invisible in App Store search. Limits: name 30, subtitle 30, keywords 100,
+promotional text 170.
+
+### Name (limit 30)
+
+    EN  Pet Records: Health & Costs
+    AR  سجل الحيوان: الصحة والتكاليف
+
+### Subtitle (limit 30)
+
+    EN  Vaccines, weight and vet costs
+    AR  تطعيمات ووزن وفواتير بيطرية
+
+### Keywords (limit 100, comma separated, no spaces after the commas)
+
+    EN  pet,vaccine,vet,dog,cat,medicine,weight,health record,bills,reminder
+    AR  حيوان,تطعيم,طبيب بيطري,كلب,قط,وزن,دواء,سجل صحي,فواتير,تذكير
+
+### Promotional text (limit 170, changeable without a new build)
+
+    EN  One page per pet: the last vaccine, the next due date, the medicine in use, and what the year actually cost.
+    AR  صفحة لكل حيوان: آخر تطعيم، وموعد الجرعة القادمة، والدواء المستخدم الآن، وكم كلّف العام فعلاً.
