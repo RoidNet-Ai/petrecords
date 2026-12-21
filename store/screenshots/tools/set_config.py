@@ -58,3 +58,23 @@ FEATURE = {
     "promise_en": "One page per pet: the last vaccine, the next due date, and what the year cost",
     "promise_ar": "صفحة لكل حيوان: آخر تطعيم، والموعد القادم، وتكلفة السنة",
 }
+
+# Derived crop offsets, one per frame per store per language.
+#
+# The card's top and bottom edges must both land in a blank band of that
+# language's capture: an offset that ends English cleanly can end Arabic
+# inside a row, because the rows are a different height. Each value below
+# was computed from the capture's own ink profile, and a frame with no
+# blank band to land in is refused rather than nudged to the least-bad row.
+OFFSETS = {
+    ("apple", "tab_library", "ar"): 246,
+    ("apple", "tab_records", "ar"): 232,
+    ("apple", "tab_records", "en"): 245,
+    ("apple", "tab_signature", "ar"): 122,
+    ("apple", "tab_signature", "en"): 122,
+    ("play", "tab_library", "ar"): 241,
+    ("play", "tab_records", "ar"): 241,
+    ("play", "tab_settings", "en"): 121,
+    ("play", "tab_signature", "ar"): 122,
+    ("play", "tab_signature", "en"): 122,
+}
