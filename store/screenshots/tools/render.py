@@ -57,7 +57,7 @@ def pal():
 def capture_path(name, lang, tablet=False):
     """Where the store captures live: the app's own captures dir, never test/goldens."""
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
-    suffix = "_tablet" + ("_ar" if lang == "ar" else "") if tablet else ("_ar" if lang == "ar" else "")
+    suffix = (("_ar" if lang == "ar" else "") + "_tablet") if tablet else ("_ar" if lang == "ar" else "")
     return os.path.join(ROOT, d, name + suffix + ".png")
 
 
@@ -85,8 +85,12 @@ def frame(shot_cfg, lang, out, profile="apple"):
         im = Image.open(src)
         im.crop((0, offset, im.width, im.height)).save(cropped)
         src = cropped
+    # The capture is drawn at the width the profile expects: 396 logical px for a
+    # phone capture, 1032 for a tablet one. A fixed width here drew the tablet
+    # capture as a postage stamp in the corner of its own card.
+    screen_w = canvas2.PROFILES[profile]["screen_w"]
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
-             "style='display:block;width:396px'></div>" % (shift, src))
+             "style='display:block;width:%dpx'></div>" % (shift, src, screen_w))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
