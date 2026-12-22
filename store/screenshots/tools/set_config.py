@@ -82,6 +82,16 @@ OFFSETS = {
     # row instead of cutting it through its text.
     ("ipad", "tab_signature", "en"): 108,
     ("ipad", "tab_signature", "ar"): 108,
+    # Measured on the 3096 x 4128 tablet captures, per language: each sits in the
+    # blank band above the first section heading, so the card opens on the page's
+    # content rather than through a line of it. English and Arabic differ because
+    # the two languages wrap their headings to different heights.
+    ("ipad", "tab_records", "en"): 253,
+    ("ipad", "tab_records", "ar"): 258,
+    ("ipad", "tab_library", "en"): 219,
+    ("ipad", "tab_library", "ar"): 228,
+    ("ipad", "tab_settings", "en"): 169,
+    ("ipad", "tab_settings", "ar"): 170,
 }
 
 # The unit every offset above is measured in. Two apps, two units, one name:
