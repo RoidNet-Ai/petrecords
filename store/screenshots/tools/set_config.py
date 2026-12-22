@@ -80,6 +80,6 @@ OFFSETS = {
     # Tablet: the capture is 3096 px wide rather than 1170, so the same crop row is
     # a different place in the layout. These land the last visible row on a whole
     # row instead of cutting it through its text.
-    ("ipad", "tab_signature", "en"): 238,
-    ("ipad", "tab_signature", "ar"): 238,
+    ("ipad", "tab_signature", "en"): 108,
+    ("ipad", "tab_signature", "ar"): 108,
 }
