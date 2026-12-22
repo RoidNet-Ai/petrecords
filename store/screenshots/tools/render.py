@@ -156,8 +156,13 @@ def check_captures(root):
     captures_commit is a claim about provenance: this set was cut from captures
     written at that head. Nothing enforced it, so a re-shot capture with an
     unbumped field made the frames look unchanged and correct while certifying
-    the wrong commit. Compare every capture against that commit and refuse to
+    the wrong commit. Compare every capture against what HEAD holds and refuse to
     build when one differs.
+
+    The captures are compared against HEAD, not against captures_commit, because
+    the capture workflow commits the set on top of the head it ran on: the head
+    names the app code, the commit after it carries the pixels. A capture dropped
+    into the tree without a commit still fails, which is the case worth failing.
 
     A config with no commit at all refuses to build: a frame whose provenance is
     None is a picture of an unknown tree, and the field exists to stop exactly
@@ -179,27 +184,27 @@ def check_captures(root):
             if not os.path.exists(path):
                 stale.append("%s is missing" % rel)
                 continue
-            want = subprocess.run(["git", "-C", root, "rev-parse", "%s:%s" % (commit, rel)],
+            want = subprocess.run(["git", "-C", root, "rev-parse", "HEAD:%s" % rel],
                                   capture_output=True, text=True)
             if want.returncode != 0:
-                stale.append("%s is not in %s" % (rel, commit))
+                stale.append("%s is not committed" % rel)
                 continue
             got = subprocess.run(["git", "-C", root, "hash-object", path],
                                  capture_output=True, text=True).stdout.strip()
             if got != want.stdout.strip():
-                stale.append("%s is not the file %s holds" % (rel, commit))
+                stale.append("%s is not the file HEAD holds" % rel)
     if stale:
         raise SystemExit(
-            "the captures do not match captures_commit (%s): %s. Re-shoot them "
-            "and bump captures_commit to the head they were shot at, or the set "
-            "will certify a commit it was not cut from." % (commit, "; ".join(stale)))
+            "the captures are not the committed set (%s): %s. Re-shoot them at "
+            "head and commit the set, or the frames will certify a tree they were "
+            "not cut from." % (commit, "; ".join(stale)))
 
 def check_freshness(root):
     """A set is only as current as the last commit on the branch.
 
     captures_commit names the head the captures were shot at. A commit after it
     that can move a pixel - a lib change, a dependency bump, a new asset, a
-    re-shot capture - means these frames may certify a tree that no longer
+    change to the capture harness - means these frames may certify a tree that no longer
     exists, and nothing else here would notice: the captures still match the
     commit they came from, because that commit is in the past. Refuse to build
     and say how far behind the set is.
@@ -207,7 +212,11 @@ def check_freshness(root):
     commit = cfg.APP.get("captures_commit")
     if not commit:
         return
-    paths = ["lib", "pubspec.yaml", "pubspec.lock", "assets", cfg.APP["captures_dir"]]
+    # captures_dir is deliberately absent: the capture workflow commits the set
+    # on top of the head it ran on, so that commit always sits after
+    # captures_commit and would make every freshly shot set look stale. The set
+    # is checked against HEAD instead, by check_captures.
+    paths = ["lib", "pubspec.yaml", "pubspec.lock", "assets", "test"]
     r = subprocess.run(["git", "-C", root, "rev-list", "--count", "%s..HEAD" % commit, "--"] + paths,
                        capture_output=True, text=True)
     if r.returncode != 0:
