@@ -17,7 +17,7 @@ APP = {
     # Captures live here, not in test/goldens: they are store art, not
     # regression goldens.
     "captures_dir": "store/captures",
-    "captures_commit": "4c29e62",
+    "captures_commit": "1a6d93d",
 }
 
 # capture, offset, caption en, caption ar
@@ -77,4 +77,39 @@ OFFSETS = {
     ("play", "tab_settings", "en"): 121,
     ("play", "tab_signature", "ar"): 122,
     ("play", "tab_signature", "en"): 122,
+    # Tablet: the capture is 3096 px wide rather than 1170, so the same crop row is
+    # a different place in the layout. These land the last visible row on a whole
+    # row instead of cutting it through its text.
+    ("ipad", "tab_signature", "en"): 108,
+    ("ipad", "tab_signature", "ar"): 108,
+    # Measured on the 3096 x 4128 tablet captures, per language: each sits in the
+    # blank band above the first section heading, so the card opens on the page's
+    # content rather than through a line of it. English and Arabic differ because
+    # the two languages wrap their headings to different heights.
+    # The records page opens on a search field, and the field's own fill is close
+    # enough to the page that the blank-band test reads the band through the middle
+    # of it: 253 landed inside the box and cut its top edge. The band under the app
+    # bar is the safe one here - the field is whole below it.
+    ("ipad", "tab_records", "en"): 26,
+    ("ipad", "tab_records", "ar"): 26,
+    ("ipad", "tab_library", "en"): 219,
+    ("ipad", "tab_library", "ar"): 228,
+    ("ipad", "tab_settings", "en"): 169,
+    ("ipad", "tab_settings", "ar"): 170,
 }
+
+# The unit every offset above is measured in. Two apps, two units, one name:
+#
+#   capture_row  the frame crops the capture with PIL, so the number is a row of
+#                the capture as it was written (2064 rows wide on a tablet), and
+#                it is used as measured.
+#   logical_px   the card shifts the screen in CSS inside a scaled layout, so the
+#                number is a logical pixel of the profile's screen width and is
+#                half a capture row at ratio 2.0.
+#
+# This is not a style question. kneerehab's offsets were written as logical px
+# from the ibsdiary habit, and a tablet frame opened 45 rows above its band, so
+# the crop sliced the app bar in one language and sat in the gap in the other.
+# render.py applies the offset the way this says; checks/shot_units.py in
+# roidnet-workflows fails an app whose declaration and mechanism disagree.
+OFFSET_UNIT = "capture_row"

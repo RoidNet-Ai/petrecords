@@ -66,7 +66,9 @@ void main() {
       addTearDown(() => debugDisableShadows = true);
       final name = arabic ? 'chapter_ar' : 'chapter';
       final path = '${captureDir()}/$name.png';
-      if (File(path).existsSync()) return;
+      // Always write: a helper that returns early when the PNG exists makes a
+  // capture run a no-op, and a no-op is indistinguishable from success in the
+  // log. The set cannot go stale if it cannot be refreshed.
       SharedPreferences.setMockInitialValues({
         'records': jsonEncode(arabic ? _recordsAr : _recordsEn),
         'example_active': false,
