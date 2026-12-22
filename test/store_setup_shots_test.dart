@@ -25,10 +25,10 @@ const _records = [
   {'item': 'Weight check', 'pet': 'Lulu', 'kind': 'weight', 'amount': null, 'weight': 3.0, 'date': '2026-11-14', 'nextdue': '', 'done': true, 'note': 'After the spay.'},
   {'item': 'Weight check', 'pet': 'Lulu', 'kind': 'weight', 'amount': null, 'weight': 3.1, 'date': '2026-12-05', 'nextdue': '', 'done': true, 'note': 'Starting to climb.'},
   {'item': 'Weight check', 'pet': 'Lulu', 'kind': 'weight', 'amount': null, 'weight': 3.2, 'date': '2026-12-14', 'nextdue': '', 'done': true, 'note': 'Two hundred grams up.'},
-  {'item': 'Grooming', 'pet': 'Lulu', 'kind': 'groom', 'amount': 260, 'date': '2026-12-16', 'nextdue': '2027-02-16', 'done': true, 'note': 'Coat trimmed.'},
+  {'item': 'Grooming', 'pet': 'Lulu', 'kind': 'grooming', 'amount': 260, 'date': '2026-12-16', 'nextdue': '2027-02-16', 'done': true, 'note': 'Coat trimmed.'},
   {'item': 'Food 3kg', 'pet': 'Momo', 'kind': 'food', 'amount': 540, 'date': '2026-12-10', 'nextdue': '2027-01-10', 'done': true, 'note': 'Same brand.'},
   {'item': 'Microchip update', 'pet': 'Momo', 'kind': 'vet', 'amount': 120, 'date': '2026-12-02', 'nextdue': '', 'done': false, 'note': 'Owner phone changed.'},
-  {'item': 'Nail trim', 'pet': 'Lulu', 'kind': 'groom', 'amount': 90, 'date': '2026-12-03', 'nextdue': '2027-01-19', 'done': false, 'note': ''},
+  {'item': 'Nail trim', 'pet': 'Lulu', 'kind': 'grooming', 'amount': 90, 'date': '2026-12-03', 'nextdue': '2027-01-19', 'done': false, 'note': ''},
 ];
 
 const _recordsAr = [
@@ -43,10 +43,10 @@ const _recordsAr = [
   {'item': 'قياس الوزن', 'pet': 'لولو', 'kind': 'weight', 'amount': null, 'weight': 3.0, 'date': '2026-11-14', 'nextdue': '', 'done': true, 'note': 'بعد التعقيم.'},
   {'item': 'قياس الوزن', 'pet': 'لولو', 'kind': 'weight', 'amount': null, 'weight': 3.1, 'date': '2026-12-05', 'nextdue': '', 'done': true, 'note': 'بدأ يزيد.'},
   {'item': 'قياس الوزن', 'pet': 'لولو', 'kind': 'weight', 'amount': null, 'weight': 3.2, 'date': '2026-12-14', 'nextdue': '', 'done': true, 'note': 'مئتا غرام زيادة.'},
-  {'item': 'تنظيف الشعر', 'pet': 'لولو', 'kind': 'groom', 'amount': 260, 'date': '2026-12-16', 'nextdue': '2027-02-16', 'done': true, 'note': 'تقليم الفرو.'},
+  {'item': 'تنظيف الشعر', 'pet': 'لولو', 'kind': 'grooming', 'amount': 260, 'date': '2026-12-16', 'nextdue': '2027-02-16', 'done': true, 'note': 'تقليم الفرو.'},
   {'item': 'طعام 3 كجم', 'pet': 'مومو', 'kind': 'food', 'amount': 540, 'date': '2026-12-10', 'nextdue': '2027-01-10', 'done': true, 'note': 'نفس النوع.'},
   {'item': 'تحديث الشريحة', 'pet': 'مومو', 'kind': 'vet', 'amount': 120, 'date': '2026-12-02', 'nextdue': '', 'done': false, 'note': 'تغيّر رقم الهاتف.'},
-  {'item': 'تقليم الأظافر', 'pet': 'لولو', 'kind': 'groom', 'amount': 90, 'date': '2026-12-03', 'nextdue': '2027-01-19', 'done': false, 'note': ''},
+  {'item': 'تقليم الأظافر', 'pet': 'لولو', 'kind': 'grooming', 'amount': 90, 'date': '2026-12-03', 'nextdue': '2027-01-19', 'done': false, 'note': ''},
 ];
 
 const _tasks = <String, bool>{
