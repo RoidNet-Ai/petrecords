@@ -86,8 +86,12 @@ OFFSETS = {
     # blank band above the first section heading, so the card opens on the page's
     # content rather than through a line of it. English and Arabic differ because
     # the two languages wrap their headings to different heights.
-    ("ipad", "tab_records", "en"): 253,
-    ("ipad", "tab_records", "ar"): 258,
+    # The records page opens on a search field, and the field's own fill is close
+    # enough to the page that the blank-band test reads the band through the middle
+    # of it: 253 landed inside the box and cut its top edge. The band under the app
+    # bar is the safe one here - the field is whole below it.
+    ("ipad", "tab_records", "en"): 26,
+    ("ipad", "tab_records", "ar"): 26,
     ("ipad", "tab_library", "en"): 219,
     ("ipad", "tab_library", "ar"): 228,
     ("ipad", "tab_settings", "en"): 169,
