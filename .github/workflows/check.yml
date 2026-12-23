@@ -5,6 +5,9 @@ name: Check
 # A README edit does not trigger it; only code and dependencies do.
 
 on:
+  # Re-runnable on demand, and store/** is watched: this check verifies what is in
+  # store/, so a commit that only touches store/ is exactly the commit it should see.
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -12,6 +15,7 @@ on:
       - "android/**"
       - "lib/**"
       - "test/**"
+      - "store/**"
       - "pubspec.yaml"
       - "pubspec.lock"
       - "analysis_options.yaml"
@@ -22,6 +26,7 @@ on:
       - "android/**"
       - "lib/**"
       - "test/**"
+      - "store/**"
       - "pubspec.yaml"
       - "pubspec.lock"
       - "analysis_options.yaml"
