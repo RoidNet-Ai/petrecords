@@ -55,7 +55,17 @@ class PageHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 5),
               ],
-              Text(title, style: theme.textTheme.headlineMedium),
+              // A single Arabic word has no space to wrap at, so when it does
+              // not fit the line Flutter breaks it between letters - and since
+              // the glyphs join, "الإعدادات" came out as "الاعداد" with a
+              // stray "ت" underneath. That reads as a misspelling, not a wrap.
+              // Scaling down keeps the word whole, and it only scales in the
+              // case where the word would not have fitted anyway.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(title, style: theme.textTheme.headlineMedium),
+              ),
               if (subtitle != null && subtitle!.isNotEmpty) ...[
                 const SizedBox(height: 6),
                 Text(subtitle!, style: theme.textTheme.bodyMedium),
