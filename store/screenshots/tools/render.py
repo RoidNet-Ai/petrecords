@@ -78,23 +78,60 @@ def frame(shot_cfg, lang, out, profile="apple"):
     # that depended on the card's scale, so the same number landed inside the
     # app's heading in one language and in the gap above it in the other.
     shift = ""
-    if offset:
+    # A per-frame bottom crop, and the crop is padded back out to the card the
+    # profile gives it. The old composer never passed phone_h, so canvas2 clamped
+    # the card to its cap and the capture was CLIPPED there: the cut landed inside
+    # whatever row sat at the cap, and in tab_records that row was the "Weight
+    # check" slice. Ending the crop in a blank band alone is not enough either -
+    # the card then shrinks to the crop and leaves bare canvas under it (measured
+    # 453px on app-store/en/03). So: crop to the band, then fill the remainder of
+    # the card with the band's own colour, and pass the card height the image now
+    # has.
+    bottom, target = None, None
+    if key in getattr(cfg, "BOTTOMS", {}):
+        bottom, target = cfg.BOTTOMS[key]
+    if offset or bottom:
         from PIL import Image
         cropped = os.path.join(tempfile.gettempdir(),
-                               "crop_%s_%s_%d.png" % (capture, lang, offset))
+                               "crop_%s_%s_%s_%d.png" % (profile, capture, lang, offset or 0))
         im = Image.open(src)
-        im.crop((0, offset, im.width, im.height)).save(cropped)
+        box = im.crop((0, offset or 0, im.width, bottom or im.height))
+        if target and box.height < target - (offset or 0):
+            # The pad must be the band's own colour, and one pixel is not the band:
+            # the most common colour in the crop's last row is. Sampling the centre
+            # pixel of a row that a table happens to cross painted a dark olive strip
+            # under the card instead of paper.
+            from collections import Counter
+            _last = [box.getpixel((x, box.height - 1)) for x in range(0, box.width, 3)]
+            _band = Counter(_last).most_common(1)[0][0]
+            pad = Image.new("RGB", (box.width, target - (offset or 0)), _band)
+            pad.paste(box, (0, 0))
+            box = pad
+        box.save(cropped)
         src = cropped
     # The capture is drawn at the width the profile expects: 396 logical px for a
     # phone capture, 1032 for a tablet one. A fixed width here drew the tablet
     # capture as a postage stamp in the corner of its own card.
     screen_w = canvas2.PROFILES[profile]["screen_w"]
+    from PIL import Image as _I
+    _w, _h = _I.open(src).size
+    card_h = int(round(_h * screen_w * canvas2.PROFILES[profile]["phone_scale"] / float(_w)))
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
              "style='display:block;width:%dpx'></div>" % (shift, src, screen_w))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile)
+    # The card's own cap, read back from the composer rather than estimated: the cap
+    # moves with the headline (phone_top is clamped to the profile's band), so a cap
+    # guessed once per profile is too big for the frames whose headline runs long,
+    # and the card then clips the last rows of the image. Passing cap+10 makes the
+    # card exactly the cap and puts the clip inside the pad, which is paper.
+    import re as _re
+    _cap = float(_re.search(r'data-card-cap="([0-9.]+)"', html).group(1))
+    html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
+                               motif=cfg.APP["motif"], profile=profile,
+                               phone_h=int(_cap) + 10)
     size = (canvas2.PROFILES[profile]["W"], canvas2.PROFILES[profile]["H"])
     return shot(html, out, size)
 
