@@ -119,34 +119,44 @@ OFFSET_UNIT = "capture_row"
 
 
 
-# Per-frame bottom crop (row in the capture) and the row the pad reaches. Measured
-# against the rows each frame actually SHOWS: min(card cap, canvas height - card top),
-# because a card whose top+cap passes the canvas is cut by the canvas first. The cut
-# ends on a paper row 25 rows above that line; the pad runs 150 rows past it, so the
-# frame's last row is always paper.
+
+
+
+# tab_settings and iPad tab_signature ar: the offset cut through the screen's own
+# title, so the card's first row was a half-glyph ("Setup", "الإعدادات", "خط الصحة").
+# The title is the topmost ink in those captures, so the only band above it is the
+# screen's own top margin: these start at row 0 and show the title whole.
+OFFSETS.update({
+    ('apple', 'tab_settings', 'en'): 0, ('apple', 'tab_settings', 'ar'): 0,
+    ('play', 'tab_settings', 'en'): 0, ('play', 'tab_settings', 'ar'): 0,
+    ('ipad', 'tab_settings', 'en'): 0, ('ipad', 'tab_settings', 'ar'): 0,
+    ('ipad', 'tab_signature', 'ar'): 0,
+})
+
+# Per-frame bottom crop (row in the capture) and the row the pad reaches.
 BOTTOMS = {
     ('apple', 'tab_signature', 'en'): (2262, 2437),
     ('apple', 'tab_records', 'en'): (2376, 2560),
     ('apple', 'tab_library', 'en'): (2370, 2545),
-    ('apple', 'tab_settings', 'en'): (2204, 2421),
+    ('apple', 'tab_settings', 'en'): (2115, 2315),
     ('apple', 'tab_signature', 'ar'): (2262, 2437),
     ('apple', 'tab_records', 'ar'): (2372, 2547),
     ('apple', 'tab_library', 'ar'): (2385, 2561),
-    ('apple', 'tab_settings', 'ar'): (2246, 2421),
+    ('apple', 'tab_settings', 'ar'): (2140, 2315),
     ('play', 'tab_signature', 'en'): (1632, 1912),
     ('play', 'tab_records', 'en'): (1809, 2029),
     ('play', 'tab_library', 'en'): (1817, 2020),
-    ('play', 'tab_settings', 'en'): (1698, 1911),
+    ('play', 'tab_settings', 'en'): (1615, 1790),
     ('play', 'tab_signature', 'ar'): (1632, 1912),
     ('play', 'tab_records', 'ar'): (1855, 2031),
     ('play', 'tab_library', 'ar'): (1856, 2031),
-    ('play', 'tab_settings', 'ar'): (1721, 1896),
+    ('play', 'tab_settings', 'ar'): (1615, 1790),
     ('ipad', 'tab_signature', 'en'): (3416, 3686),
     ('ipad', 'tab_records', 'en'): (3429, 3604),
     ('ipad', 'tab_library', 'en'): (3622, 3797),
-    ('ipad', 'tab_settings', 'en'): (3161, 3747),
-    ('ipad', 'tab_signature', 'ar'): (3416, 3686),
+    ('ipad', 'tab_settings', 'en'): (3161, 3578),
+    ('ipad', 'tab_signature', 'ar'): (3403, 3578),
     ('ipad', 'tab_records', 'ar'): (3429, 3604),
     ('ipad', 'tab_library', 'ar'): (3629, 3806),
-    ('ipad', 'tab_settings', 'ar'): (3092, 3748),
+    ('ipad', 'tab_settings', 'ar'): (3092, 3578),
 }
