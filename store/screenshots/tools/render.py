@@ -42,6 +42,10 @@ def shot(html, path, size):
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
                     "--hide-scrollbars", "--force-device-scale-factor=1",
                     "--window-size=%d,%d" % size, "--allow-file-access-from-files",
+                    # Without this chrome can screenshot before every composited layer
+                    # has painted, and a frame comes out with one layer missing. It is
+                    # frame-neutral: with it, three renders are byte-identical.
+                    "--run-all-compositor-stages-before-draw",
                     "--virtual-time-budget=1500", "--screenshot=" + path,
                     "file://" + hp], capture_output=True, text=True, timeout=180)
     if not os.path.exists(path):
