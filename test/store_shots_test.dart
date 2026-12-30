@@ -32,31 +32,175 @@ final DateTime kShotAt = DateTime.utc(2026, 12, 21, 9, 30);
 
 /// A capture test with the clock frozen at [kShotAt] for the whole body, so
 /// every date on every frame comes from the pin and not from the runner.
-void shotTest(String description, Future<void> Function(WidgetTester tester) body,
-    {Timeout? timeout}) {
-  testWidgets(description,
-      (tester) => withClock(Clock.fixed(kShotAt), () => body(tester)),
-      timeout: timeout);
+void shotTest(
+  String description,
+  Future<void> Function(WidgetTester tester) body, {
+  Timeout? timeout,
+}) {
+  testWidgets(
+    description,
+    (tester) => withClock(Clock.fixed(kShotAt), () => body(tester)),
+    timeout: timeout,
+  );
 }
 
 const _records = [
-  {'item': 'Annual booster', 'pet': 'Momo', 'kind': 'vaccine', 'amount': 900, 'date': '2026-11-02', 'nextdue': '2027-11-02', 'done': true, 'note': 'Rabies and combo.'},
-  {'item': 'Annual check', 'pet': 'Momo', 'kind': 'vet', 'amount': 700, 'date': '2026-12-01', 'nextdue': '2027-12-01', 'done': true, 'note': 'Heart and teeth clear.'},
-  {'item': 'Ear drops', 'pet': 'Momo', 'kind': 'medicine', 'amount': 450, 'date': '2026-12-08', 'nextdue': '2027-01-08', 'done': true, 'note': 'Ten days, twice a day.'},
-  {'item': 'Dental scaling', 'pet': 'Momo', 'kind': 'vet', 'amount': 1600, 'date': '2026-12-12', 'nextdue': '2027-12-12', 'done': true, 'note': 'Under sedation.'},
-  {'item': 'Flea treatment', 'pet': 'Lulu', 'kind': 'medicine', 'amount': 320, 'date': '2026-12-05', 'nextdue': '2027-01-05', 'done': true, 'note': 'Monthly pipette.'},
-  {'item': 'Spay', 'pet': 'Lulu', 'kind': 'vet', 'amount': 2400, 'date': '2026-11-20', 'nextdue': '', 'done': true, 'note': 'Recovered in four days.'},
-  {'item': 'Weight check', 'pet': 'Lulu', 'kind': 'weight', 'amount': null, 'weight': 2.9, 'date': '2026-09-14', 'nextdue': '', 'done': true, 'note': 'First weighing at home.'},
-  {'item': 'Weight check', 'pet': 'Lulu', 'kind': 'weight', 'amount': null, 'weight': 3.0, 'date': '2026-10-14', 'nextdue': '', 'done': true, 'note': 'Steady.'},
-  {'item': 'Weight check', 'pet': 'Lulu', 'kind': 'weight', 'amount': null, 'weight': 3.0, 'date': '2026-11-14', 'nextdue': '', 'done': true, 'note': 'After the spay.'},
-  {'item': 'Weight check', 'pet': 'Lulu', 'kind': 'weight', 'amount': null, 'weight': 3.1, 'date': '2026-12-05', 'nextdue': '', 'done': true, 'note': 'Starting to climb.'},
-  {'item': 'Weight check', 'pet': 'Lulu', 'kind': 'weight', 'amount': null, 'weight': 3.2, 'date': '2026-12-14', 'nextdue': '', 'done': true, 'note': 'Two hundred grams up.'},
-  {'item': 'Grooming', 'pet': 'Lulu', 'kind': 'grooming', 'amount': 260, 'date': '2026-12-16', 'nextdue': '2027-02-16', 'done': true, 'note': 'Coat trimmed.'},
-  {'item': 'Food 3kg', 'pet': 'Momo', 'kind': 'food', 'amount': 540, 'date': '2026-12-10', 'nextdue': '2027-01-10', 'done': true, 'note': 'Same brand.'},
-  {'item': 'Microchip update', 'pet': 'Momo', 'kind': 'vet', 'amount': 120, 'date': '2026-12-02', 'nextdue': '', 'done': false, 'note': 'Owner phone changed.'},
-  {'item': 'Nail trim', 'pet': 'Lulu', 'kind': 'grooming', 'amount': 90, 'date': '2026-12-03', 'nextdue': '2027-01-19', 'done': false, 'note': ''},
+  {
+    'item': 'Annual booster',
+    'pet': 'Momo',
+    'kind': 'vaccine',
+    'amount': 900,
+    'date': '2026-11-02',
+    'nextdue': '2027-11-02',
+    'done': true,
+    'note': 'Rabies and combo.',
+  },
+  {
+    'item': 'Annual check',
+    'pet': 'Momo',
+    'kind': 'vet',
+    'amount': 700,
+    'date': '2026-12-01',
+    'nextdue': '2027-12-01',
+    'done': true,
+    'note': 'Heart and teeth clear.',
+  },
+  {
+    'item': 'Ear drops',
+    'pet': 'Momo',
+    'kind': 'medicine',
+    'amount': 450,
+    'date': '2026-12-08',
+    'nextdue': '2027-01-08',
+    'done': true,
+    'note': 'Ten days, twice a day.',
+  },
+  {
+    'item': 'Dental scaling',
+    'pet': 'Momo',
+    'kind': 'vet',
+    'amount': 1600,
+    'date': '2026-12-12',
+    'nextdue': '2027-12-12',
+    'done': true,
+    'note': 'Under sedation.',
+  },
+  {
+    'item': 'Flea treatment',
+    'pet': 'Lulu',
+    'kind': 'medicine',
+    'amount': 320,
+    'date': '2026-12-05',
+    'nextdue': '2027-01-05',
+    'done': true,
+    'note': 'Monthly pipette.',
+  },
+  {
+    'item': 'Spay',
+    'pet': 'Lulu',
+    'kind': 'vet',
+    'amount': 2400,
+    'date': '2026-11-20',
+    'nextdue': '',
+    'done': true,
+    'note': 'Recovered in four days.',
+  },
+  {
+    'item': 'Weight check',
+    'pet': 'Lulu',
+    'kind': 'weight',
+    'amount': null,
+    'weight': 2.9,
+    'date': '2026-09-14',
+    'nextdue': '',
+    'done': true,
+    'note': 'First weighing at home.',
+  },
+  {
+    'item': 'Weight check',
+    'pet': 'Lulu',
+    'kind': 'weight',
+    'amount': null,
+    'weight': 3.0,
+    'date': '2026-10-14',
+    'nextdue': '',
+    'done': true,
+    'note': 'Steady.',
+  },
+  {
+    'item': 'Weight check',
+    'pet': 'Lulu',
+    'kind': 'weight',
+    'amount': null,
+    'weight': 3.0,
+    'date': '2026-11-14',
+    'nextdue': '',
+    'done': true,
+    'note': 'After the spay.',
+  },
+  {
+    'item': 'Weight check',
+    'pet': 'Lulu',
+    'kind': 'weight',
+    'amount': null,
+    'weight': 3.1,
+    'date': '2026-12-05',
+    'nextdue': '',
+    'done': true,
+    'note': 'Starting to climb.',
+  },
+  {
+    'item': 'Weight check',
+    'pet': 'Lulu',
+    'kind': 'weight',
+    'amount': null,
+    'weight': 3.2,
+    'date': '2026-12-14',
+    'nextdue': '',
+    'done': true,
+    'note': 'Two hundred grams up.',
+  },
+  {
+    'item': 'Grooming',
+    'pet': 'Lulu',
+    'kind': 'grooming',
+    'amount': 260,
+    'date': '2026-12-16',
+    'nextdue': '2027-02-16',
+    'done': true,
+    'note': 'Coat trimmed.',
+  },
+  {
+    'item': 'Food 3kg',
+    'pet': 'Momo',
+    'kind': 'food',
+    'amount': 540,
+    'date': '2026-12-10',
+    'nextdue': '2027-01-10',
+    'done': true,
+    'note': 'Same brand.',
+  },
+  {
+    'item': 'Microchip update',
+    'pet': 'Momo',
+    'kind': 'vet',
+    'amount': 120,
+    'date': '2026-12-02',
+    'nextdue': '',
+    'done': false,
+    'note': 'Owner phone changed.',
+  },
+  {
+    'item': 'Nail trim',
+    'pet': 'Lulu',
+    'kind': 'grooming',
+    'amount': 90,
+    'date': '2026-12-03',
+    'nextdue': '2027-01-19',
+    'done': false,
+    'note': '',
+  },
 ];
-
 
 // Checklist progress a household would have after a few weeks of use.
 const _tasks = <String, bool>{
@@ -105,30 +249,170 @@ const _tasks = <String, bool>{
 // The same household, entered in Arabic: an Arabic screen carries Arabic record
 // titles, never Latin ones.
 const _recordsAr = [
-  {'item': 'تطعيم سنوي', 'pet': 'مومو', 'kind': 'vaccine', 'amount': 900, 'date': '2026-11-02', 'nextdue': '2027-11-02', 'done': true, 'note': 'السعار والتطعيم المركب.'},
-  {'item': 'فحص سنوي', 'pet': 'مومو', 'kind': 'vet', 'amount': 700, 'date': '2026-12-01', 'nextdue': '2027-12-01', 'done': true, 'note': 'القلب والأسنان سليمة.'},
-  {'item': 'قطرة الأذن', 'pet': 'مومو', 'kind': 'medicine', 'amount': 450, 'date': '2026-12-08', 'nextdue': '2027-01-08', 'done': true, 'note': 'عشرة أيام، مرتين يوميا.'},
-  {'item': 'تنظيف الأسنان', 'pet': 'مومو', 'kind': 'vet', 'amount': 1600, 'date': '2026-12-12', 'nextdue': '2027-12-12', 'done': true, 'note': 'تحت التهدئة.'},
-  {'item': 'علاج البراغيث', 'pet': 'لولو', 'kind': 'medicine', 'amount': 320, 'date': '2026-12-05', 'nextdue': '2027-01-05', 'done': true, 'note': 'قطرة شهرية.'},
-  {'item': 'تعقيم', 'pet': 'لولو', 'kind': 'vet', 'amount': 2400, 'date': '2026-11-20', 'nextdue': '', 'done': true, 'note': 'تعافت في أربعة أيام.'},
-  {'item': 'قياس الوزن', 'pet': 'لولو', 'kind': 'weight', 'amount': null, 'weight': 2.9, 'date': '2026-09-14', 'nextdue': '', 'done': true, 'note': 'أول وزن في البيت.'},
-  {'item': 'قياس الوزن', 'pet': 'لولو', 'kind': 'weight', 'amount': null, 'weight': 3.0, 'date': '2026-10-14', 'nextdue': '', 'done': true, 'note': 'ثابت.'},
-  {'item': 'قياس الوزن', 'pet': 'لولو', 'kind': 'weight', 'amount': null, 'weight': 3.0, 'date': '2026-11-14', 'nextdue': '', 'done': true, 'note': 'بعد التعقيم.'},
-  {'item': 'قياس الوزن', 'pet': 'لولو', 'kind': 'weight', 'amount': null, 'weight': 3.1, 'date': '2026-12-05', 'nextdue': '', 'done': true, 'note': 'بدأ يزيد.'},
-  {'item': 'قياس الوزن', 'pet': 'لولو', 'kind': 'weight', 'amount': null, 'weight': 3.2, 'date': '2026-12-14', 'nextdue': '', 'done': true, 'note': 'مئتا غرام زيادة.'},
-  {'item': 'تنظيف الشعر', 'pet': 'لولو', 'kind': 'grooming', 'amount': 260, 'date': '2026-12-16', 'nextdue': '2027-02-16', 'done': true, 'note': 'تقليم الفرو.'},
-  {'item': 'طعام 3 كجم', 'pet': 'مومو', 'kind': 'food', 'amount': 540, 'date': '2026-12-10', 'nextdue': '2027-01-10', 'done': true, 'note': 'نفس النوع.'},
-  {'item': 'تحديث الشريحة', 'pet': 'مومو', 'kind': 'vet', 'amount': 120, 'date': '2026-12-02', 'nextdue': '', 'done': false, 'note': 'تغيّر رقم الهاتف.'},
-  {'item': 'تقليم الأظافر', 'pet': 'لولو', 'kind': 'grooming', 'amount': 90, 'date': '2026-12-03', 'nextdue': '2027-01-19', 'done': false, 'note': ''},
+  {
+    'item': 'تطعيم سنوي',
+    'pet': 'مومو',
+    'kind': 'vaccine',
+    'amount': 900,
+    'date': '2026-11-02',
+    'nextdue': '2027-11-02',
+    'done': true,
+    'note': 'السعار والتطعيم المركب.',
+  },
+  {
+    'item': 'فحص سنوي',
+    'pet': 'مومو',
+    'kind': 'vet',
+    'amount': 700,
+    'date': '2026-12-01',
+    'nextdue': '2027-12-01',
+    'done': true,
+    'note': 'القلب والأسنان سليمة.',
+  },
+  {
+    'item': 'قطرة الأذن',
+    'pet': 'مومو',
+    'kind': 'medicine',
+    'amount': 450,
+    'date': '2026-12-08',
+    'nextdue': '2027-01-08',
+    'done': true,
+    'note': 'عشرة أيام، مرتين يوميا.',
+  },
+  {
+    'item': 'تنظيف الأسنان',
+    'pet': 'مومو',
+    'kind': 'vet',
+    'amount': 1600,
+    'date': '2026-12-12',
+    'nextdue': '2027-12-12',
+    'done': true,
+    'note': 'تحت التهدئة.',
+  },
+  {
+    'item': 'علاج البراغيث',
+    'pet': 'لولو',
+    'kind': 'medicine',
+    'amount': 320,
+    'date': '2026-12-05',
+    'nextdue': '2027-01-05',
+    'done': true,
+    'note': 'قطرة شهرية.',
+  },
+  {
+    'item': 'تعقيم',
+    'pet': 'لولو',
+    'kind': 'vet',
+    'amount': 2400,
+    'date': '2026-11-20',
+    'nextdue': '',
+    'done': true,
+    'note': 'تعافت في أربعة أيام.',
+  },
+  {
+    'item': 'قياس الوزن',
+    'pet': 'لولو',
+    'kind': 'weight',
+    'amount': null,
+    'weight': 2.9,
+    'date': '2026-09-14',
+    'nextdue': '',
+    'done': true,
+    'note': 'أول وزن في البيت.',
+  },
+  {
+    'item': 'قياس الوزن',
+    'pet': 'لولو',
+    'kind': 'weight',
+    'amount': null,
+    'weight': 3.0,
+    'date': '2026-10-14',
+    'nextdue': '',
+    'done': true,
+    'note': 'ثابت.',
+  },
+  {
+    'item': 'قياس الوزن',
+    'pet': 'لولو',
+    'kind': 'weight',
+    'amount': null,
+    'weight': 3.0,
+    'date': '2026-11-14',
+    'nextdue': '',
+    'done': true,
+    'note': 'بعد التعقيم.',
+  },
+  {
+    'item': 'قياس الوزن',
+    'pet': 'لولو',
+    'kind': 'weight',
+    'amount': null,
+    'weight': 3.1,
+    'date': '2026-12-05',
+    'nextdue': '',
+    'done': true,
+    'note': 'بدأ يزيد.',
+  },
+  {
+    'item': 'قياس الوزن',
+    'pet': 'لولو',
+    'kind': 'weight',
+    'amount': null,
+    'weight': 3.2,
+    'date': '2026-12-14',
+    'nextdue': '',
+    'done': true,
+    'note': 'مئتا غرام زيادة.',
+  },
+  {
+    'item': 'تنظيف الشعر',
+    'pet': 'لولو',
+    'kind': 'grooming',
+    'amount': 260,
+    'date': '2026-12-16',
+    'nextdue': '2027-02-16',
+    'done': true,
+    'note': 'تقليم الفرو.',
+  },
+  {
+    'item': 'طعام 3 كجم',
+    'pet': 'مومو',
+    'kind': 'food',
+    'amount': 540,
+    'date': '2026-12-10',
+    'nextdue': '2027-01-10',
+    'done': true,
+    'note': 'نفس النوع.',
+  },
+  {
+    'item': 'تحديث الشريحة',
+    'pet': 'مومو',
+    'kind': 'vet',
+    'amount': 120,
+    'date': '2026-12-02',
+    'nextdue': '',
+    'done': false,
+    'note': 'تغيّر رقم الهاتف.',
+  },
+  {
+    'item': 'تقليم الأظافر',
+    'pet': 'لولو',
+    'kind': 'grooming',
+    'amount': 90,
+    'date': '2026-12-03',
+    'nextdue': '2027-01-19',
+    'done': false,
+    'note': '',
+  },
 ];
-
 
 /// Where the frames go, found from wherever the test runner starts: the first
 /// ancestor that holds a store/ directory. Keeps the captures out of test/.
 String captureDir() {
   var d = Directory.current;
   for (var i = 0; i < 4; i++) {
-    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/captures';
+    if (Directory('${d.path}/store').existsSync())
+      return '${d.path}/store/captures';
     d = d.parent;
   }
   return 'store/captures';
@@ -169,7 +453,8 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
   // Always write: a helper that returns early when the PNG exists makes a
   // capture run a no-op, and a no-op is indistinguishable from success in the
   // log. The set cannot go stale if it cannot be refreshed.
-  final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  final boundary =
+      key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 3.0);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
@@ -207,7 +492,12 @@ void main() {
       final suffix = arabic ? '_ar' : '';
       final controller = await _boot(arabic: arabic);
       final key = GlobalKey();
-      await tester.pumpWidget(RepaintBoundary(key: key, child: RoidApp(controller: controller)));
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: key,
+          child: RoidApp(controller: controller),
+        ),
+      );
       await tester.pump(const Duration(milliseconds: 600));
 
       final nav = controller.spec.nav.isEmpty
@@ -234,7 +524,11 @@ void main() {
             child: Builder(
               builder: (context) => MaterialApp(
                 debugShowCheckedModeBanner: false,
-                theme: AppTheme.build(controller.spec, Brightness.light, arabic: arabic),
+                theme: AppTheme.build(
+                  controller.spec,
+                  Brightness.light,
+                  arabic: arabic,
+                ),
                 locale: arabic ? const Locale('ar') : const Locale('en'),
                 supportedLocales: const [Locale('en'), Locale('ar')],
                 localizationsDelegates: GlobalMaterialLocalizations.delegates,
