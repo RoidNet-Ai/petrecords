@@ -26,6 +26,7 @@
   "titleField": "item",
   "amountField": "amount",
   "dateField": "date",
+   "dueField": "nextdue",
   "groupField": "pet",
   "doneField": "done"
  },
