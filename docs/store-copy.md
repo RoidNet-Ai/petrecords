@@ -60,3 +60,10 @@ list of every app, and it is what the per-app page points to at the end.
 
     AR  سياسة الخصوصية: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/petrecords/privacy/ar/
         شروط الاستخدام: https://roidnet-ai.github.io/roidnet-dashboard/legal/apps/petrecords/terms/ar/
+
+## In-app purchases (Muhammad approved 2026-12-30)
+
+- `pro_lifetime`: one-time 9.99 USD.
+- `pro_lifetime_discount`: real discount product, one-time 6.99 USD,
+  shown in the welcome offering when the paywall is closed.
+- Both unlock Pro, remove ads and lift the free limit of 20 pet records.
