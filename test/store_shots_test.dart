@@ -23,6 +23,8 @@ import 'package:petrecords/app.dart';
 import 'package:petrecords/core/theme.dart';
 import 'package:petrecords/data/store.dart';
 import 'package:petrecords/ui/signature_page.dart';
+import 'package:petrecords/ui/library_page.dart';
+import 'package:petrecords/ui/record_editor.dart';
 
 /// The instant every frame is drawn at: the day the set was shot. These screens
 /// print dates and countdowns, so a capture taken on the wall clock asserts that
@@ -463,6 +465,33 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
   });
 }
 
+Future<void> _pumpPage(
+  WidgetTester tester,
+  AppController controller,
+  GlobalKey key,
+  Widget page,
+) async {
+  await tester.pumpWidget(
+    RepaintBoundary(
+      key: key,
+      child: AppScope(
+        controller: controller,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.build(controller.spec, Brightness.light,
+              arabic: controller.arabic),
+          locale: controller.arabic ? const Locale('ar') : const Locale('en'),
+          supportedLocales: const [Locale('en'), Locale('ar')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: page,
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 600));
+}
+
 void main() {
   // The test renderer draws shadows as solid shapes by default, which turns a
   // soft button shadow into a black ring. Draw the real shadow.
@@ -511,6 +540,84 @@ void main() {
         }
         await _shoot(tester, key, 'tab_${nav[i]}$suffix');
       }
+
+
+        final vaccinesKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          vaccinesKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'vaccines'),
+          ),
+        );
+        final vaccinesTile = find.byType(ExpansionTile).first;
+        if (vaccinesTile.evaluate().isNotEmpty) {
+          await tester.tap(vaccinesTile);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await _shoot(tester, vaccinesKey, 'chapter_vaccines$suffix');
+
+        final medicineKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          medicineKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'medicine'),
+          ),
+        );
+        final medicineTile = find.byType(ExpansionTile).first;
+        if (medicineTile.evaluate().isNotEmpty) {
+          await tester.tap(medicineTile);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await _shoot(tester, medicineKey, 'chapter_medicine$suffix');
+
+        final vetKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          vetKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'vet'),
+          ),
+        );
+        final vetTile = find.byType(ExpansionTile).first;
+        if (vetTile.evaluate().isNotEmpty) {
+          await tester.tap(vetTile);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await _shoot(tester, vetKey, 'chapter_vet$suffix');
+
+        final dailyKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          dailyKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'daily'),
+          ),
+        );
+        final dailyTile = find.byType(ExpansionTile).first;
+        if (dailyTile.evaluate().isNotEmpty) {
+          await tester.tap(dailyTile);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await _shoot(tester, dailyKey, 'chapter_daily$suffix');
+
+      final editorKey = GlobalKey();
+      await _pumpPage(
+        tester,
+        controller,
+        editorKey,
+        RecordEditorPage(record: controller.records.first),
+      );
+      await _shoot(tester, editorKey, 'editor$suffix');
 
       // The home page on its own, so the frame carries no navigation bar.
       await tester.pumpWidget(const SizedBox.shrink());
