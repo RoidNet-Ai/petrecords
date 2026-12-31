@@ -2,7 +2,7 @@ name: Store capture
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   capture:
     runs-on: ubuntu-latest
@@ -21,9 +21,15 @@ jobs:
           flutter test test/store_shots_test.dart --dart-define=CAPTURE_MODE=true
           flutter test test/store_tablet_shots_test.dart --dart-define=CAPTURE_MODE=true
           ls store/captures | head -60
+      - name: Commit captures
+        run: |
+          git config user.name "roidnet captures"
+          git config user.email "captures@roidnet.invalid"
+          git add store/captures
+          if git diff --cached --quiet; then echo "captures unchanged"; else git commit -m "store captures: complete set" && git push; fi
       - name: Render frames
         run: |
-          pip install --quiet pillow
+          pip install --quiet pillow numpy
           python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile both
           find store/screenshots -type f -name '*.png' | sort
       - if: always()
