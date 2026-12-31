@@ -160,3 +160,38 @@ BOTTOMS = {
     ('ipad', 'tab_library', 'ar'): (3629, 3806),
     ('ipad', 'tab_settings', 'ar'): (3092, 3578),
 }
+
+
+# --- the copy the price gate reads -----------------------------------------
+# price_gate.py in the shared guard needs a CONFIG dict, or an as_frames() it
+# can call, to know which words stand behind each committed frame. Without one
+# of the two it can only report UNCHECKED, and an unchecked set is exactly where
+# a caption carrying a price would hide. Both come from the same rows the
+# renderer draws, so the words the gate reads cannot drift from the pixels.
+
+def as_frames():
+    """Every frame's headline, both languages, in the guard's shape."""
+    out = []
+    for row in list(APPLE) + list(PLAY):
+        out.append({
+            "capture": row[0],
+            "lines": [[(row[2], False)], [(row[3], False)]],
+        })
+    return out
+
+
+CONFIG = {
+    "frames": {"": as_frames()},
+    "brand": {
+        "en": (APP.get("name_en", ""), "", []),
+        "ar": (APP.get("name_ar", ""), "", []),
+    },
+    "search": {
+        "en": SEARCH.get("claim_en", ""),
+        "ar": SEARCH.get("claim_ar", ""),
+    },
+    "feature": {
+        "en": FEATURE.get("promise_en", ""),
+        "ar": FEATURE.get("promise_ar", ""),
+    },
+}
