@@ -130,10 +130,49 @@ void main() {
             .writeAsBytesSync(bytes!.buffer.asUint8List());
         image.dispose();
       });
+      _writeTreeEvidence(
+        tester,
+        '${captureDir()}/tab_settings${arabic ? '_ar' : ''}.png',
+      );
       // Flush the dispose frame before the next boot: without this pump the
       // next language starts on top of the previous tree.
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
     }
   }, timeout: const Timeout(Duration(seconds: 180)));
+}
+
+
+/// The tree the frame was shot from, written beside it as `tree-<stem>.txt`, so
+/// the store-capture lane's guard can prove the picture is this app on a real
+/// screen rather than a blank or an error widget. Same shape as the sibling
+/// harness writes: frame, root, route, error-widget, then the visible strings.
+void _writeTreeEvidence(WidgetTester tester, String pngPath) {
+  final root = tester.binding.rootElement;
+  final texts = <String>[];
+  var error = false;
+  void walk(Element element) {
+    final widget = element.widget;
+    if (widget is ErrorWidget) error = true;
+    if (widget is Text) {
+      final data = widget.data ?? widget.textSpan?.toPlainText();
+      if (data != null && data.trim().isNotEmpty) texts.add(data.trim());
+    }
+    element.visitChildren(walk);
+  }
+
+  if (root != null) walk(root);
+  final frame = pngPath.split('/').last;
+  final stem = frame.endsWith('.png')
+      ? frame.substring(0, frame.length - 4)
+      : frame;
+  final dir = pngPath.substring(0, pngPath.length - frame.length);
+  final lines = <String>[
+    'frame: $frame',
+    'root: ${root?.widget.runtimeType.toString() ?? ''}',
+    'route: /',
+    'error-widget: ${error ? 'present' : 'absent'}',
+    for (final text in texts.toSet()) 'text: $text',
+  ];
+  File('${dir}tree-$stem.txt').writeAsStringSync('${lines.join('\n')}\n');
 }
