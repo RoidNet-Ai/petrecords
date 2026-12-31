@@ -18,7 +18,18 @@ jobs:
   capture:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/store-capture.yml@main
     with:
-      capture_command: flutter test test/store_shots_test.dart
-      artifact_dirs: store/captures store/captures_play
+      # Pinned to the same SDK the check lane uses: the shared lane refuses to
+      # continue when the SDK that ran is not the one the caller named, and a
+      # set re-shot on another engine is not comparable with the old one.
+      flutter_version: 3.50.3
+      # Three passes, in the order the set is built: the phone screens, then the
+      # taller setup capture (which owns tab_settings), then the tablet set. Each
+      # writes its own files; one pass alone leaves committed captures unwritten
+      # and the lane refuses the run.
+      capture_command: flutter test test/store_shots_test.dart && flutter test test/store_setup_shots_test.dart && flutter test test/store_tablet_shots_test.dart
+      artifact_dirs: store/captures
       compose_command: python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile both
       frame_dirs: store/screenshots/app-store store/screenshots/google-play store/screenshots/graphics
+      # The evidence files this pass adds beside the captures. They are committed
+      # with the captures in the art change; until then the lane needs them named.
+      allow_new: "tab_signature.png,tab_signature_ar.png,tab_signature_tablet.png,tab_signature_ar_tablet.png,tree-home.txt,tree-home_tablet.txt,tree-home_ar.txt,tree-home_ar_tablet.txt,tree-tab_library.txt,tree-tab_library_tablet.txt,tree-tab_library_ar.txt,tree-tab_library_ar_tablet.txt,tree-tab_records.txt,tree-tab_records_tablet.txt,tree-tab_records_ar.txt,tree-tab_records_ar_tablet.txt,tree-tab_settings.txt,tree-tab_settings_tablet.txt,tree-tab_settings_ar.txt,tree-tab_settings_ar_tablet.txt,tree-tab_signature.txt,tree-tab_signature_tablet.txt,tree-tab_signature_ar.txt,tree-tab_signature_ar_tablet.txt,tree-tab_tools.txt,tree-tab_tools_tablet.txt,tree-tab_tools_ar.txt,tree-tab_tools_ar_tablet.txt"
