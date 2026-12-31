@@ -30,7 +30,7 @@ APPLE = [
     # stays as it is; the frame's claim is what changes.
     # offsets are rows in the capture; each sits in the blank band above a
     # section heading so no glyph is ever cut by the card's top edge.
-    ("tab_signature", (115, 118), "A chart a vet can read at a glance",
+    ("home", (115, 118), "A chart a vet can read at a glance",
                          "رسم بياني يقرأه الطبيب بنظرة"),
     ("tab_records",   (239, 239), "Every visit and every bill, in one list",
                           "كل زيارة وكل فاتورة في قائمة واحدة"),
@@ -70,18 +70,18 @@ OFFSETS = {
     ("apple", "tab_library", "ar"): 246,
     ("apple", "tab_records", "ar"): 232,
     ("apple", "tab_records", "en"): 245,
-    ("apple", "tab_signature", "ar"): 122,
-    ("apple", "tab_signature", "en"): 122,
+    ("apple", "home", "ar"): 122,
+    ("apple", "home", "en"): 122,
     ("play", "tab_library", "ar"): 241,
     ("play", "tab_records", "ar"): 241,
     ("play", "tab_settings", "en"): 121,
-    ("play", "tab_signature", "ar"): 122,
-    ("play", "tab_signature", "en"): 122,
+    ("play", "home", "ar"): 122,
+    ("play", "home", "en"): 122,
     # Tablet: the capture is 3096 px wide rather than 1170, so the same crop row is
     # a different place in the layout. These land the last visible row on a whole
     # row instead of cutting it through its text.
-    ("ipad", "tab_signature", "en"): 108,
-    ("ipad", "tab_signature", "ar"): 108,
+    ("ipad", "home", "en"): 108,
+    ("ipad", "home", "ar"): 108,
     # Measured on the 3096 x 4128 tablet captures, per language: each sits in the
     # blank band above the first section heading, so the card opens on the page's
     # content rather than through a line of it. English and Arabic differ because
@@ -130,32 +130,32 @@ OFFSETS.update({
     ('apple', 'tab_settings', 'en'): 0, ('apple', 'tab_settings', 'ar'): 0,
     ('play', 'tab_settings', 'en'): 0, ('play', 'tab_settings', 'ar'): 0,
     ('ipad', 'tab_settings', 'en'): 0, ('ipad', 'tab_settings', 'ar'): 0,
-    ('ipad', 'tab_signature', 'ar'): 0,
+    ('ipad', 'home', 'ar'): 0,
 })
 
 # Per-frame bottom crop (row in the capture) and the row the pad reaches.
 BOTTOMS = {
-    ('apple', 'tab_signature', 'en'): (2262, 2437),
+    ('apple', 'home', 'en'): (2262, 2437),
     ('apple', 'tab_records', 'en'): (2376, 2560),
     ('apple', 'tab_library', 'en'): (2370, 2545),
     ('apple', 'tab_settings', 'en'): (2115, 2315),
-    ('apple', 'tab_signature', 'ar'): (2262, 2437),
+    ('apple', 'home', 'ar'): (2262, 2437),
     ('apple', 'tab_records', 'ar'): (2372, 2547),
     ('apple', 'tab_library', 'ar'): (2385, 2561),
     ('apple', 'tab_settings', 'ar'): (2140, 2315),
-    ('play', 'tab_signature', 'en'): (1632, 1912),
+    ('play', 'home', 'en'): (1632, 1912),
     ('play', 'tab_records', 'en'): (1809, 2029),
     ('play', 'tab_library', 'en'): (1817, 2020),
     ('play', 'tab_settings', 'en'): (1615, 1790),
-    ('play', 'tab_signature', 'ar'): (1632, 1912),
+    ('play', 'home', 'ar'): (1632, 1912),
     ('play', 'tab_records', 'ar'): (1855, 2031),
     ('play', 'tab_library', 'ar'): (1856, 2031),
     ('play', 'tab_settings', 'ar'): (1615, 1790),
-    ('ipad', 'tab_signature', 'en'): (3416, 3686),
+    ('ipad', 'home', 'en'): (3416, 3686),
     ('ipad', 'tab_records', 'en'): (3429, 3604),
     ('ipad', 'tab_library', 'en'): (3622, 3797),
     ('ipad', 'tab_settings', 'en'): (3161, 3578),
-    ('ipad', 'tab_signature', 'ar'): (3403, 3578),
+    ('ipad', 'home', 'ar'): (3403, 3578),
     ('ipad', 'tab_records', 'ar'): (3429, 3604),
     ('ipad', 'tab_library', 'ar'): (3629, 3806),
     ('ipad', 'tab_settings', 'ar'): (3092, 3578),
