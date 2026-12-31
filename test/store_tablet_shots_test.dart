@@ -289,7 +289,6 @@ void main() {
         ),
       );
       await tester.pump(const Duration(milliseconds: 600));
-      await _shoot(tester, homeKey, 'home$suffix');
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
     }

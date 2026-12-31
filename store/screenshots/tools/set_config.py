@@ -46,7 +46,7 @@ SEARCH = {
     # home is not a shipped frame: its in-card header repeats the app name
     # printed above the headline. The search image still uses it, where the
     # phone is small and the repetition does not read.
-    "capture": "home",
+    "capture": "tab_signature",
     "claim_en": "The vaccine, the dose and the bill in one page",
     "claim_ar": "التطعيم والجرعة والفاتورة في صفحة واحدة",
     "phone_top": 1080,
@@ -54,7 +54,7 @@ SEARCH = {
 }
 
 FEATURE = {
-    "capture": "home",
+    "capture": "tab_signature",
     "promise_en": "One page per pet: the last vaccine, the next due date, and what the year cost",
     "promise_ar": "صفحة لكل حيوان: آخر تطعيم، والموعد القادم، وتكلفة السنة",
 }
