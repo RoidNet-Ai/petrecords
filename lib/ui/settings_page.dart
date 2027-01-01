@@ -148,13 +148,13 @@ class SettingsPage extends StatelessWidget {
             onPressed: () async {
               final review = InAppReview.instance;
               try {
-                if (await review.isAvailable()) {
-                  await review.requestReview();
+                if (await review.isAvailable().timeout(const Duration(seconds: 3))) {
+                  await review.requestReview().timeout(const Duration(seconds: 3));
                   return;
                 }
               } catch (_) {}
               await review.openStoreListing(
-                appStoreId: '',
+                appStoreId: '6854756580',
               );
             },
             icon: const Icon(Icons.star_outline, size: 20),
@@ -218,7 +218,7 @@ class SettingsPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FactRow(label: s.t('version'), value: '1.0.0'),
+              FactRow(label: s.t('version'), value: '1.0.1'),
               FactRow(label: 'Package', value: c.spec.package),
               // RoidNet belongs here and nowhere else in the app: the store
               // name and this line, with the site behind it.
